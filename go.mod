@@ -7,7 +7,7 @@ toolchain go1.26.4
 require (
 	cloud.google.com/go/secretmanager v1.24.0
 	cloud.google.com/go/storage v1.71.1
-	github.com/eclipse/paho.mqtt.golang v1.5.1
+	github.com/eclipse/paho.mqtt.golang v1.5.2
 	github.com/fsouza/fake-gcs-server v1.56.1
 	github.com/gorilla/handlers v1.5.2
 	github.com/gregdel/pushover v1.4.0
