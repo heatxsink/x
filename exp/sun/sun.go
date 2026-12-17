@@ -38,6 +38,13 @@ const (
 	altitudeAstronomical = -18.0
 )
 
+// Sines of the twilight altitudes, computed once.
+var (
+	sinCivil        = sind(altitudeCivil)
+	sinNautical     = sind(altitudeNautical)
+	sinAstronomical = sind(altitudeAstronomical)
+)
+
 // epoch is day zero of the orbital model, 2000 Jan 0.0 UT (1999-12-31T00:00Z).
 var epoch = time.Date(1999, 12, 31, 0, 0, 0, 0, time.UTC)
 
@@ -87,8 +94,8 @@ type Times struct {
 	AstronomicalTwilight Span
 	// SolarNoon is when the sun crosses the meridian (highest in the sky).
 	SolarNoon time.Time
-	// DayLength is sunset minus sunrise; zero unless Sun.Crossing is
-	// Crosses, including during the midnight sun.
+	// DayLength is sunset minus sunrise: 24 hours during the midnight
+	// sun (Sun.Crossing AlwaysAbove) and zero during the polar night.
 	DayLength time.Duration
 }
 
@@ -113,16 +120,19 @@ func On(day time.Time, latitude, longitude float64) (Times, error) {
 		return Times{}, ErrCoordinates
 	}
 	loc := day.Location()
-	base := utcBase(day, longitude)
+	base := utcBase(day, longitude).Unix()
 
 	// Days since the epoch at local mean noon.
-	d := base.Sub(epoch).Hours()/24 + 0.5 - longitude/360
+	d := float64(base-epoch.Unix())/86400 + 0.5 - longitude/360
 	sidtime := revolution(gmst0(d) + 180 + longitude)
 	ra, decl, r := sunRADec(d)
 	south := 12 - rev180(sidtime-ra)/15 // UT hours of the sun's transit
 
-	span := func(alt float64) Span {
-		cost := (sind(alt) - sind(latitude)*sind(decl)) / (cosd(latitude) * cosd(decl))
+	// The latitude and declination terms are the same for every span.
+	sinLatDecl := sind(latitude) * sind(decl)
+	cosLatDecl := cosd(latitude) * cosd(decl)
+	span := func(sinAlt float64) Span {
+		cost := (sinAlt - sinLatDecl) / cosLatDecl
 		switch {
 		case cost >= 1:
 			return Span{Crossing: AlwaysBelow}
@@ -134,21 +144,25 @@ func On(day time.Time, latitude, longitude float64) (Times, error) {
 	}
 
 	t := Times{
-		Sun:                  span(altitudeSunrise - 0.2666/r), // upper limb: subtract the apparent radius
-		CivilTwilight:        span(altitudeCivil),
-		NauticalTwilight:     span(altitudeNautical),
-		AstronomicalTwilight: span(altitudeAstronomical),
+		Sun:                  span(sind(altitudeSunrise - 0.2666/r)), // upper limb: subtract the apparent radius
+		CivilTwilight:        span(sinCivil),
+		NauticalTwilight:     span(sinNautical),
+		AstronomicalTwilight: span(sinAstronomical),
 		SolarNoon:            at(base, south).In(loc),
 	}
-	if t.Sun.Crossing == Crosses {
+	switch t.Sun.Crossing {
+	case Crosses:
 		t.DayLength = t.Sun.End.Sub(t.Sun.Begin)
+	case AlwaysAbove:
+		t.DayLength = 24 * time.Hour
 	}
 	return t, nil
 }
 
 // MarshalJSON writes t as a flat object with the keys sunrise, sunset,
 // solar_noon, day_length and {civil,nautical,astronomical}_twilight_{begin,end}:
-// RFC 3339 times in UTC, day_length in seconds, and for a span the sun
+// RFC 3339 times in UTC, day_length in seconds (0 whenever the sun
+// doesn't cross the horizon, midnight sun included), and for a span the sun
 // doesn't cross, 1970-01-01T00:00:00+00:00 when the sun stays below it and
 // 1970-01-01T00:00:01+00:00 when it stays above.
 func (t Times) MarshalJSON() ([]byte, error) {
@@ -172,7 +186,7 @@ func (t Times) MarshalJSON() ([]byte, error) {
 		Sunrise:                   sunrise,
 		Sunset:                    sunset,
 		SolarNoon:                 jsonTime(t.SolarNoon),
-		DayLength:                 int64(t.DayLength / time.Second),
+		DayLength:                 jsonDayLength(t),
 		CivilTwilightBegin:        civilBegin,
 		CivilTwilightEnd:          civilEnd,
 		NauticalTwilightBegin:     nauticalBegin,
@@ -180,6 +194,15 @@ func (t Times) MarshalJSON() ([]byte, error) {
 		AstronomicalTwilightBegin: astroBegin,
 		AstronomicalTwilightEnd:   astroEnd,
 	})
+}
+
+// jsonDayLength is t.DayLength in seconds, or 0 when the sun doesn't
+// cross the horizon.
+func jsonDayLength(t Times) int64 {
+	if t.Sun.Crossing != Crosses {
+		return 0
+	}
+	return int64(t.DayLength / time.Second)
 }
 
 // jsonTimes is a span's begin and end as MarshalJSON writes them.
@@ -197,9 +220,9 @@ func jsonTimes(s Span) (begin, end string) {
 
 func jsonTime(t time.Time) string { return t.UTC().Format("2006-01-02T15:04:05-07:00") }
 
-// at is hours after base, truncated to whole seconds.
-func at(base time.Time, hours float64) time.Time {
-	return base.Add(time.Duration(math.Floor(hours*3600)) * time.Second)
+// at is hours after base (Unix seconds), truncated to whole seconds.
+func at(base int64, hours float64) time.Time {
+	return time.Unix(base+int64(math.Floor(hours*3600)), 0)
 }
 
 // utcBase picks the UTC midnight whose solar noon at longitude falls on
@@ -210,8 +233,8 @@ func utcBase(day time.Time, longitude float64) time.Time {
 	y, m, d := day.Date()
 	loc := day.Location()
 	want := time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
-	for _, offset := range []int{0, -1, 1} {
-		base := want.AddDate(0, 0, offset)
+	for _, offset := range [...]time.Duration{0, -24 * time.Hour, 24 * time.Hour} {
+		base := want.Add(offset) // UTC: every day is 24 hours
 		noon := base.Add(time.Duration((720 - 4*longitude) * float64(time.Minute)))
 		ny, nm, nd := noon.In(loc).Date()
 		if ny == y && nm == m && nd == d {
@@ -227,6 +250,9 @@ func sind(x float64) float64      { return math.Sin(x / radeg) }
 func cosd(x float64) float64      { return math.Cos(x / radeg) }
 func acosd(x float64) float64     { return radeg * math.Acos(x) }
 func atan2d(y, x float64) float64 { return radeg * math.Atan2(y, x) }
+
+// sincosd is sind and cosd of the same angle in one call.
+func sincosd(x float64) (sin, cos float64) { return math.Sincos(x / radeg) }
 
 // revolution reduces an angle to [0, 360).
 func revolution(x float64) float64 { return x - 360*math.Floor(x/360) }
@@ -244,9 +270,11 @@ func sunPos(d float64) (lon, r float64) {
 	m := revolution(356.0470 + 0.9856002585*d) // mean anomaly
 	w := 282.9404 + 4.70935e-5*d               // argument of perihelion
 	e := 0.016709 - 1.151e-9*d                 // eccentricity
-	ea := m + e*radeg*sind(m)*(1+e*cosd(m))    // eccentric anomaly
-	x := cosd(ea) - e
-	y := math.Sqrt(1-e*e) * sind(ea)
+	sinM, cosM := sincosd(m)
+	ea := m + e*radeg*sinM*(1+e*cosM) // eccentric anomaly
+	sinEA, cosEA := sincosd(ea)
+	x := cosEA - e
+	y := math.Sqrt(1-e*e) * sinEA
 	r = math.Sqrt(x*x + y*y)
 	lon = atan2d(y, x) + w
 	if lon >= 360 {
@@ -259,10 +287,11 @@ func sunPos(d float64) (lon, r float64) {
 // and distance (AU).
 func sunRADec(d float64) (ra, decl, r float64) {
 	lon, r := sunPos(d)
-	x := r * cosd(lon)
-	y := r * sind(lon)
-	obl := 23.4393 - 3.563e-7*d // obliquity of the ecliptic
-	z := y * sind(obl)
-	y *= cosd(obl)
+	sinLon, cosLon := sincosd(lon)
+	x := r * cosLon
+	y := r * sinLon
+	sinObl, cosObl := sincosd(23.4393 - 3.563e-7*d) // obliquity of the ecliptic
+	z := y * sinObl
+	y *= cosObl
 	return atan2d(y, x), atan2d(z, math.Sqrt(x*x+y*y)), r
 }

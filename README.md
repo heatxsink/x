@@ -348,7 +348,7 @@ Sunrise, sunset, solar noon, day length, and civil, nautical and astronomical tw
 - `On(day, lat, lng)` returns `Times` for `day`'s calendar date, in `day`'s location (DST handled by the zone)
 - Each span (`Sun`, `CivilTwilight`, `NauticalTwilight`, `AstronomicalTwilight`) has `Begin`, `End` and a `Crossing`: `Crosses`, `AlwaysAbove` (midnight sun) or `AlwaysBelow` (polar night)
 - `json.Marshal(times)` writes a flat object (`sunrise`, `sunset`, `solar_noon`, `day_length`, `*_twilight_begin`/`_end`); spans the sun doesn't cross are written as 1970-01-01 placeholders
-- Tested to the second on every field of 124 reference days (cities, random places, polar cases); about 0.5 µs per call, no allocations
+- Tested to the second on every field of 124 reference days (cities, random places, polar cases); about 0.23 µs per call, no allocations
 
 **Example:**
 ```go

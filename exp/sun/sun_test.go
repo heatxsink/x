@@ -173,8 +173,24 @@ func TestPolar(t *testing.T) {
 			t.Errorf("midnight sun %s = %+v", name, s)
 		}
 	}
-	if summer.DayLength != 0 {
-		t.Errorf("midnight sun day length = %s; want 0", summer.DayLength)
+	if summer.DayLength != 24*time.Hour {
+		t.Errorf("midnight sun day length = %s; want 24h", summer.DayLength)
+	}
+	// JSON keeps day_length 0 whenever the sun doesn't cross the horizon.
+	for name, ts := range map[string]Times{"midnight sun": summer, "polar night": night} {
+		b, err := json.Marshal(ts)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var fields struct {
+			DayLength *int64 `json:"day_length"`
+		}
+		if err := json.Unmarshal(b, &fields); err != nil {
+			t.Fatal(err)
+		}
+		if fields.DayLength == nil || *fields.DayLength != 0 {
+			t.Errorf("%s day_length = %v; want 0", name, fields.DayLength)
+		}
 	}
 	if summer.SolarNoon.IsZero() {
 		t.Error("solar noon is zero")
