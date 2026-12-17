@@ -341,6 +341,21 @@ Enhanced path manipulation utilities using the `xdg` module for platform-appropr
 ### `pushover/` - Push Notifications
 Pushover notification service integration for sending push notifications to mobile devices.
 
+### `sun/` - Sunrise and Sunset
+Sunrise and sunset for any date, latitude and longitude, computed locally with NOAA's Solar Calculator equations. No network access and no dependencies.
+
+**Features:**
+- `On(day, lat, lng)` returns the sunrise and sunset for `day`'s calendar date, in `day`'s location (DST handled by the zone)
+- `ErrPolarNight` / `ErrMidnightSun` when the sun doesn't cross the horizon; `ErrCoordinates` for out-of-range input
+- Within 40 s of api.sunrise-sunset.org at mid-latitudes, about 90 s near 70 degrees; about 1 µs per call, no allocations
+
+**Example:**
+```go
+la, _ := time.LoadLocation("America/Los_Angeles")
+t, err := sun.On(time.Date(2026, 12, 21, 0, 0, 0, 0, la), 37.7793, -122.4193)
+// t.Sunrise 07:21 PST, t.Sunset 16:54 PST
+```
+
 ## Removals
 
 The `gcs` package was removed. It carried `Deprecated:` markers from v0.3.1
