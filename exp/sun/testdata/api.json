@@ -1,0 +1,2113 @@
+{
+ "_comment": "api.sunrise-sunset.org/json?lat=&lng=&date=&formatted=0 responses fetched 2026-12-16; date is the UTC date the API was asked for",
+ "cases": [
+  {
+   "lat": 37.7793,
+   "lng": -122.4193,
+   "date": "2026-12-21",
+   "results": {
+    "sunrise": "2026-12-21T15:21:27+00:00",
+    "sunset": "2026-12-22T00:54:21+00:00",
+    "solar_noon": "2026-12-21T20:07:54+00:00",
+    "day_length": 34374,
+    "civil_twilight_begin": "2026-12-21T14:52:09+00:00",
+    "civil_twilight_end": "2026-12-22T01:23:40+00:00",
+    "nautical_twilight_begin": "2026-12-21T14:19:12+00:00",
+    "nautical_twilight_end": "2026-12-22T01:56:36+00:00",
+    "astronomical_twilight_begin": "2026-12-21T13:47:13+00:00",
+    "astronomical_twilight_end": "2026-12-22T02:28:35+00:00"
+   }
+  },
+  {
+   "lat": 37.7793,
+   "lng": -122.4193,
+   "date": "2027-03-20",
+   "results": {
+    "sunrise": "2027-03-20T14:12:48+00:00",
+    "sunset": "2027-03-21T02:21:23+00:00",
+    "solar_noon": "2027-03-20T20:17:06+00:00",
+    "day_length": 43715,
+    "civil_twilight_begin": "2027-03-20T13:46:42+00:00",
+    "civil_twilight_end": "2027-03-21T02:47:29+00:00",
+    "nautical_twilight_begin": "2027-03-20T13:16:06+00:00",
+    "nautical_twilight_end": "2027-03-21T03:18:05+00:00",
+    "astronomical_twilight_begin": "2027-03-20T12:45:03+00:00",
+    "astronomical_twilight_end": "2027-03-21T03:49:09+00:00"
+   }
+  },
+  {
+   "lat": 37.7793,
+   "lng": -122.4193,
+   "date": "2027-06-21",
+   "results": {
+    "sunrise": "2027-06-21T12:48:01+00:00",
+    "sunset": "2027-06-22T03:35:01+00:00",
+    "solar_noon": "2027-06-21T20:11:31+00:00",
+    "day_length": 53220,
+    "civil_twilight_begin": "2027-06-21T12:16:45+00:00",
+    "civil_twilight_end": "2027-06-22T04:06:18+00:00",
+    "nautical_twilight_begin": "2027-06-21T11:37:28+00:00",
+    "nautical_twilight_end": "2027-06-22T04:45:34+00:00",
+    "astronomical_twilight_begin": "2027-06-21T10:52:55+00:00",
+    "astronomical_twilight_end": "2027-06-22T05:30:07+00:00"
+   }
+  },
+  {
+   "lat": 37.7793,
+   "lng": -122.4193,
+   "date": "2027-09-22",
+   "results": {
+    "sunrise": "2027-09-22T13:57:34+00:00",
+    "sunset": "2027-09-23T02:07:08+00:00",
+    "solar_noon": "2027-09-22T20:02:21+00:00",
+    "day_length": 43774,
+    "civil_twilight_begin": "2027-09-22T13:31:27+00:00",
+    "civil_twilight_end": "2027-09-23T02:33:14+00:00",
+    "nautical_twilight_begin": "2027-09-22T13:00:50+00:00",
+    "nautical_twilight_end": "2027-09-23T03:03:52+00:00",
+    "astronomical_twilight_begin": "2027-09-22T12:29:45+00:00",
+    "astronomical_twilight_end": "2027-09-23T03:34:56+00:00"
+   }
+  },
+  {
+   "lat": 37.7793,
+   "lng": -122.4193,
+   "date": "2027-03-14",
+   "results": {
+    "sunrise": "2027-03-14T14:21:52+00:00",
+    "sunset": "2027-03-15T02:15:46+00:00",
+    "solar_noon": "2027-03-14T20:18:49+00:00",
+    "day_length": 42834,
+    "civil_twilight_begin": "2027-03-14T13:55:49+00:00",
+    "civil_twilight_end": "2027-03-15T02:41:50+00:00",
+    "nautical_twilight_begin": "2027-03-14T13:25:22+00:00",
+    "nautical_twilight_end": "2027-03-15T03:12:16+00:00",
+    "astronomical_twilight_begin": "2027-03-14T12:54:37+00:00",
+    "astronomical_twilight_end": "2027-03-15T03:43:01+00:00"
+   }
+  },
+  {
+   "lat": 37.7793,
+   "lng": -122.4193,
+   "date": "2027-11-07",
+   "results": {
+    "sunrise": "2027-11-07T14:41:27+00:00",
+    "sunset": "2027-11-08T01:05:15+00:00",
+    "solar_noon": "2027-11-07T19:53:21+00:00",
+    "day_length": 37428,
+    "civil_twilight_begin": "2027-11-07T14:14:02+00:00",
+    "civil_twilight_end": "2027-11-08T01:32:40+00:00",
+    "nautical_twilight_begin": "2027-11-07T13:42:45+00:00",
+    "nautical_twilight_end": "2027-11-08T02:03:57+00:00",
+    "astronomical_twilight_begin": "2027-11-07T13:11:58+00:00",
+    "astronomical_twilight_end": "2027-11-08T02:34:44+00:00"
+   }
+  },
+  {
+   "lat": 51.5074,
+   "lng": -0.1278,
+   "date": "2026-12-21",
+   "results": {
+    "sunrise": "2026-12-21T08:03:37+00:00",
+    "sunset": "2026-12-21T15:53:31+00:00",
+    "solar_noon": "2026-12-21T11:58:34+00:00",
+    "day_length": 28194,
+    "civil_twilight_begin": "2026-12-21T07:23:28+00:00",
+    "civil_twilight_end": "2026-12-21T16:33:40+00:00",
+    "nautical_twilight_begin": "2026-12-21T06:40:17+00:00",
+    "nautical_twilight_end": "2026-12-21T17:16:51+00:00",
+    "astronomical_twilight_begin": "2026-12-21T05:59:29+00:00",
+    "astronomical_twilight_end": "2026-12-21T17:57:40+00:00"
+   }
+  },
+  {
+   "lat": 51.5074,
+   "lng": -0.1278,
+   "date": "2027-03-20",
+   "results": {
+    "sunrise": "2027-03-20T06:03:15+00:00",
+    "sunset": "2027-03-20T18:12:48+00:00",
+    "solar_noon": "2027-03-20T12:08:02+00:00",
+    "day_length": 43773,
+    "civil_twilight_begin": "2027-03-20T05:30:04+00:00",
+    "civil_twilight_end": "2027-03-20T18:46:00+00:00",
+    "nautical_twilight_begin": "2027-03-20T04:50:42+00:00",
+    "nautical_twilight_end": "2027-03-20T19:25:21+00:00",
+    "astronomical_twilight_begin": "2027-03-20T04:09:45+00:00",
+    "astronomical_twilight_end": "2027-03-20T20:06:18+00:00"
+   }
+  },
+  {
+   "lat": 51.5074,
+   "lng": -0.1278,
+   "date": "2027-06-21",
+   "results": {
+    "sunrise": "2027-06-21T03:43:01+00:00",
+    "sunset": "2027-06-21T20:21:33+00:00",
+    "solar_noon": "2027-06-21T12:02:17+00:00",
+    "day_length": 59912,
+    "civil_twilight_begin": "2027-06-21T02:55:21+00:00",
+    "civil_twilight_end": "2027-06-21T21:09:12+00:00",
+    "nautical_twilight_begin": "2027-06-21T01:40:43+00:00",
+    "nautical_twilight_end": "2027-06-21T22:23:51+00:00",
+    "astronomical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_end": "1970-01-01T00:00:01+00:00"
+   }
+  },
+  {
+   "lat": 51.5074,
+   "lng": -0.1278,
+   "date": "2027-09-22",
+   "results": {
+    "sunrise": "2027-09-22T05:46:23+00:00",
+    "sunset": "2027-09-22T18:00:13+00:00",
+    "solar_noon": "2027-09-22T11:53:18+00:00",
+    "day_length": 44030,
+    "civil_twilight_begin": "2027-09-22T05:13:09+00:00",
+    "civil_twilight_end": "2027-09-22T18:33:27+00:00",
+    "nautical_twilight_begin": "2027-09-22T04:33:41+00:00",
+    "nautical_twilight_end": "2027-09-22T19:12:54+00:00",
+    "astronomical_twilight_begin": "2027-09-22T03:52:33+00:00",
+    "astronomical_twilight_end": "2027-09-22T19:54:03+00:00"
+   }
+  },
+  {
+   "lat": 51.5074,
+   "lng": -0.1278,
+   "date": "2027-03-14",
+   "results": {
+    "sunrise": "2027-03-14T06:16:54+00:00",
+    "sunset": "2027-03-14T18:02:36+00:00",
+    "solar_noon": "2027-03-14T12:09:45+00:00",
+    "day_length": 42342,
+    "civil_twilight_begin": "2027-03-14T05:43:48+00:00",
+    "civil_twilight_end": "2027-03-14T18:35:42+00:00",
+    "nautical_twilight_begin": "2027-03-14T05:04:53+00:00",
+    "nautical_twilight_end": "2027-03-14T19:14:37+00:00",
+    "astronomical_twilight_begin": "2027-03-14T04:24:51+00:00",
+    "astronomical_twilight_end": "2027-03-14T19:54:38+00:00"
+   }
+  },
+  {
+   "lat": 51.5074,
+   "lng": -0.1278,
+   "date": "2027-11-07",
+   "results": {
+    "sunrise": "2027-11-07T07:04:18+00:00",
+    "sunset": "2027-11-07T16:24:02+00:00",
+    "solar_noon": "2027-11-07T11:44:10+00:00",
+    "day_length": 33584,
+    "civil_twilight_begin": "2027-11-07T06:28:34+00:00",
+    "civil_twilight_end": "2027-11-07T16:59:46+00:00",
+    "nautical_twilight_begin": "2027-11-07T05:48:37+00:00",
+    "nautical_twilight_end": "2027-11-07T17:39:42+00:00",
+    "astronomical_twilight_begin": "2027-11-07T05:09:42+00:00",
+    "astronomical_twilight_end": "2027-11-07T18:18:37+00:00"
+   }
+  },
+  {
+   "lat": 35.6762,
+   "lng": 139.6503,
+   "date": "2026-12-21",
+   "results": {
+    "sunrise": "2026-12-20T21:46:59+00:00",
+    "sunset": "2026-12-21T07:31:33+00:00",
+    "solar_noon": "2026-12-21T02:39:16+00:00",
+    "day_length": 35074,
+    "civil_twilight_begin": "2026-12-20T21:18:38+00:00",
+    "civil_twilight_end": "2026-12-21T07:59:54+00:00",
+    "nautical_twilight_begin": "2026-12-20T20:46:39+00:00",
+    "nautical_twilight_end": "2026-12-21T08:31:53+00:00",
+    "astronomical_twilight_begin": "2026-12-20T20:15:31+00:00",
+    "astronomical_twilight_end": "2026-12-21T09:03:01+00:00"
+   }
+  },
+  {
+   "lat": 35.6762,
+   "lng": 139.6503,
+   "date": "2027-03-20",
+   "results": {
+    "sunrise": "2027-03-19T20:45:41+00:00",
+    "sunset": "2027-03-20T08:52:23+00:00",
+    "solar_noon": "2027-03-20T02:49:02+00:00",
+    "day_length": 43602,
+    "civil_twilight_begin": "2027-03-19T20:20:18+00:00",
+    "civil_twilight_end": "2027-03-20T09:17:46+00:00",
+    "nautical_twilight_begin": "2027-03-19T19:50:35+00:00",
+    "nautical_twilight_end": "2027-03-20T09:47:29+00:00",
+    "astronomical_twilight_begin": "2027-03-19T19:20:30+00:00",
+    "astronomical_twilight_end": "2027-03-20T10:17:34+00:00"
+   }
+  },
+  {
+   "lat": 35.6762,
+   "lng": 139.6503,
+   "date": "2027-06-21",
+   "results": {
+    "sunrise": "2027-06-20T19:25:46+00:00",
+    "sunset": "2027-06-21T10:00:24+00:00",
+    "solar_noon": "2027-06-21T02:43:05+00:00",
+    "day_length": 52478,
+    "civil_twilight_begin": "2027-06-20T18:55:44+00:00",
+    "civil_twilight_end": "2027-06-21T10:30:26+00:00",
+    "nautical_twilight_begin": "2027-06-20T18:18:25+00:00",
+    "nautical_twilight_end": "2027-06-21T11:07:45+00:00",
+    "astronomical_twilight_begin": "2027-06-20T17:36:56+00:00",
+    "astronomical_twilight_end": "2027-06-21T11:49:14+00:00"
+   }
+  },
+  {
+   "lat": 35.6762,
+   "lng": 139.6503,
+   "date": "2027-09-22",
+   "results": {
+    "sunrise": "2027-09-21T20:28:53+00:00",
+    "sunset": "2027-09-22T08:39:46+00:00",
+    "solar_noon": "2027-09-22T02:34:19+00:00",
+    "day_length": 43853,
+    "civil_twilight_begin": "2027-09-21T20:03:28+00:00",
+    "civil_twilight_end": "2027-09-22T09:05:11+00:00",
+    "nautical_twilight_begin": "2027-09-21T19:33:42+00:00",
+    "nautical_twilight_end": "2027-09-22T09:34:57+00:00",
+    "astronomical_twilight_begin": "2027-09-21T19:03:31+00:00",
+    "astronomical_twilight_end": "2027-09-22T10:05:08+00:00"
+   }
+  },
+  {
+   "lat": 35.6762,
+   "lng": 139.6503,
+   "date": "2027-03-14",
+   "results": {
+    "sunrise": "2027-03-13T20:54:12+00:00",
+    "sunset": "2027-03-14T08:47:17+00:00",
+    "solar_noon": "2027-03-14T02:50:45+00:00",
+    "day_length": 42785,
+    "civil_twilight_begin": "2027-03-13T20:28:50+00:00",
+    "civil_twilight_end": "2027-03-14T09:12:39+00:00",
+    "nautical_twilight_begin": "2027-03-13T19:59:14+00:00",
+    "nautical_twilight_end": "2027-03-14T09:42:15+00:00",
+    "astronomical_twilight_begin": "2027-03-13T19:29:25+00:00",
+    "astronomical_twilight_end": "2027-03-14T10:12:04+00:00"
+   }
+  },
+  {
+   "lat": 35.6762,
+   "lng": 139.6503,
+   "date": "2027-11-07",
+   "results": {
+    "sunrise": "2027-11-06T21:08:39+00:00",
+    "sunset": "2027-11-07T07:41:25+00:00",
+    "solar_noon": "2027-11-07T02:25:02+00:00",
+    "day_length": 37966,
+    "civil_twilight_begin": "2027-11-06T20:42:04+00:00",
+    "civil_twilight_end": "2027-11-07T08:08:00+00:00",
+    "nautical_twilight_begin": "2027-11-06T20:11:40+00:00",
+    "nautical_twilight_end": "2027-11-07T08:38:23+00:00",
+    "astronomical_twilight_begin": "2027-11-06T19:41:43+00:00",
+    "astronomical_twilight_end": "2027-11-07T09:08:20+00:00"
+   }
+  },
+  {
+   "lat": -33.8688,
+   "lng": 151.2093,
+   "date": "2026-12-21",
+   "results": {
+    "sunrise": "2026-12-20T18:40:40+00:00",
+    "sunset": "2026-12-21T09:05:22+00:00",
+    "solar_noon": "2026-12-21T01:53:01+00:00",
+    "day_length": 51882,
+    "civil_twilight_begin": "2026-12-20T18:11:37+00:00",
+    "civil_twilight_end": "2026-12-21T09:34:24+00:00",
+    "nautical_twilight_begin": "2026-12-20T17:35:44+00:00",
+    "nautical_twilight_end": "2026-12-21T10:10:18+00:00",
+    "astronomical_twilight_begin": "2026-12-20T16:56:25+00:00",
+    "astronomical_twilight_end": "2026-12-21T10:49:37+00:00"
+   }
+  },
+  {
+   "lat": -33.8688,
+   "lng": 151.2093,
+   "date": "2027-03-20",
+   "results": {
+    "sunrise": "2027-03-19T19:57:53+00:00",
+    "sunset": "2027-03-20T08:07:43+00:00",
+    "solar_noon": "2027-03-20T02:02:48+00:00",
+    "day_length": 43790,
+    "civil_twilight_begin": "2027-03-19T19:33:03+00:00",
+    "civil_twilight_end": "2027-03-20T08:32:33+00:00",
+    "nautical_twilight_begin": "2027-03-19T19:03:57+00:00",
+    "nautical_twilight_end": "2027-03-20T09:01:39+00:00",
+    "astronomical_twilight_begin": "2027-03-19T18:34:32+00:00",
+    "astronomical_twilight_end": "2027-03-20T09:31:05+00:00"
+   }
+  },
+  {
+   "lat": -33.8688,
+   "lng": 151.2093,
+   "date": "2027-06-21",
+   "results": {
+    "sunrise": "2027-06-20T20:59:52+00:00",
+    "sunset": "2027-06-21T06:53:49+00:00",
+    "solar_noon": "2027-06-21T01:56:50+00:00",
+    "day_length": 35637,
+    "civil_twilight_begin": "2027-06-20T20:32:13+00:00",
+    "civil_twilight_end": "2027-06-21T07:21:28+00:00",
+    "nautical_twilight_begin": "2027-06-20T20:00:58+00:00",
+    "nautical_twilight_end": "2027-06-21T07:52:43+00:00",
+    "astronomical_twilight_begin": "2027-06-20T19:30:30+00:00",
+    "astronomical_twilight_end": "2027-06-21T08:23:11+00:00"
+   }
+  },
+  {
+   "lat": -33.8688,
+   "lng": 151.2093,
+   "date": "2027-09-22",
+   "results": {
+    "sunrise": "2027-09-21T19:45:14+00:00",
+    "sunset": "2027-09-22T07:50:58+00:00",
+    "solar_noon": "2027-09-22T01:48:06+00:00",
+    "day_length": 43544,
+    "civil_twilight_begin": "2027-09-21T19:20:24+00:00",
+    "civil_twilight_end": "2027-09-22T08:15:48+00:00",
+    "nautical_twilight_begin": "2027-09-21T18:51:21+00:00",
+    "nautical_twilight_end": "2027-09-22T08:44:51+00:00",
+    "astronomical_twilight_begin": "2027-09-21T18:22:01+00:00",
+    "astronomical_twilight_end": "2027-09-22T09:14:11+00:00"
+   }
+  },
+  {
+   "lat": -33.8688,
+   "lng": 151.2093,
+   "date": "2027-03-14",
+   "results": {
+    "sunrise": "2027-03-13T19:53:13+00:00",
+    "sunset": "2027-03-14T08:15:49+00:00",
+    "solar_noon": "2027-03-14T02:04:31+00:00",
+    "day_length": 44556,
+    "civil_twilight_begin": "2027-03-13T19:28:18+00:00",
+    "civil_twilight_end": "2027-03-14T08:40:44+00:00",
+    "nautical_twilight_begin": "2027-03-13T18:58:59+00:00",
+    "nautical_twilight_end": "2027-03-14T09:10:02+00:00",
+    "astronomical_twilight_begin": "2027-03-13T18:29:13+00:00",
+    "astronomical_twilight_end": "2027-03-14T09:39:49+00:00"
+   }
+  },
+  {
+   "lat": -33.8688,
+   "lng": 151.2093,
+   "date": "2027-11-07",
+   "results": {
+    "sunrise": "2027-11-06T18:49:33+00:00",
+    "sunset": "2027-11-07T08:28:02+00:00",
+    "solar_noon": "2027-11-07T01:38:48+00:00",
+    "day_length": 49109,
+    "civil_twilight_begin": "2027-11-06T18:22:47+00:00",
+    "civil_twilight_end": "2027-11-07T08:54:48+00:00",
+    "nautical_twilight_begin": "2027-11-06T17:50:28+00:00",
+    "nautical_twilight_end": "2027-11-07T09:27:07+00:00",
+    "astronomical_twilight_begin": "2027-11-06T17:16:25+00:00",
+    "astronomical_twilight_end": "2027-11-07T10:01:10+00:00"
+   }
+  },
+  {
+   "lat": -0.1807,
+   "lng": -78.4678,
+   "date": "2026-12-21",
+   "results": {
+    "sunrise": "2026-12-21T11:08:00+00:00",
+    "sunset": "2026-12-21T23:16:04+00:00",
+    "solar_noon": "2026-12-21T17:12:02+00:00",
+    "day_length": 43684,
+    "civil_twilight_begin": "2026-12-21T10:45:33+00:00",
+    "civil_twilight_end": "2026-12-21T23:38:31+00:00",
+    "nautical_twilight_begin": "2026-12-21T10:19:20+00:00",
+    "nautical_twilight_end": "2026-12-22T00:04:45+00:00",
+    "astronomical_twilight_begin": "2026-12-21T09:52:59+00:00",
+    "astronomical_twilight_end": "2026-12-22T00:31:06+00:00"
+   }
+  },
+  {
+   "lat": -0.1807,
+   "lng": -78.4678,
+   "date": "2027-03-20",
+   "results": {
+    "sunrise": "2027-03-20T11:17:55+00:00",
+    "sunset": "2027-03-20T23:24:44+00:00",
+    "solar_noon": "2027-03-20T17:21:19+00:00",
+    "day_length": 43609,
+    "civil_twilight_begin": "2027-03-20T10:57:19+00:00",
+    "civil_twilight_end": "2027-03-20T23:45:20+00:00",
+    "nautical_twilight_begin": "2027-03-20T10:33:19+00:00",
+    "nautical_twilight_end": "2027-03-21T00:09:20+00:00",
+    "astronomical_twilight_begin": "2027-03-20T10:09:19+00:00",
+    "astronomical_twilight_end": "2027-03-21T00:33:20+00:00"
+   }
+  },
+  {
+   "lat": -0.1807,
+   "lng": -78.4678,
+   "date": "2027-06-21",
+   "results": {
+    "sunrise": "2027-06-21T11:12:19+00:00",
+    "sunset": "2027-06-21T23:19:04+00:00",
+    "solar_noon": "2027-06-21T17:15:41+00:00",
+    "day_length": 43605,
+    "civil_twilight_begin": "2027-06-21T10:49:50+00:00",
+    "civil_twilight_end": "2027-06-21T23:41:32+00:00",
+    "nautical_twilight_begin": "2027-06-21T10:23:37+00:00",
+    "nautical_twilight_end": "2027-06-22T00:07:45+00:00",
+    "astronomical_twilight_begin": "2027-06-21T09:57:18+00:00",
+    "astronomical_twilight_end": "2027-06-22T00:34:05+00:00"
+   }
+  },
+  {
+   "lat": -0.1807,
+   "lng": -78.4678,
+   "date": "2027-09-22",
+   "results": {
+    "sunrise": "2027-09-22T11:03:11+00:00",
+    "sunset": "2027-09-22T23:09:59+00:00",
+    "solar_noon": "2027-09-22T17:06:35+00:00",
+    "day_length": 43608,
+    "civil_twilight_begin": "2027-09-22T10:42:35+00:00",
+    "civil_twilight_end": "2027-09-22T23:30:35+00:00",
+    "nautical_twilight_begin": "2027-09-22T10:18:35+00:00",
+    "nautical_twilight_end": "2027-09-22T23:54:35+00:00",
+    "astronomical_twilight_begin": "2027-09-22T09:54:35+00:00",
+    "astronomical_twilight_end": "2027-09-23T00:18:35+00:00"
+   }
+  },
+  {
+   "lat": -0.1807,
+   "lng": -78.4678,
+   "date": "2027-03-14",
+   "results": {
+    "sunrise": "2027-03-14T11:19:36+00:00",
+    "sunset": "2027-03-14T23:26:29+00:00",
+    "solar_noon": "2027-03-14T17:23:03+00:00",
+    "day_length": 43613,
+    "civil_twilight_begin": "2027-03-14T10:59:00+00:00",
+    "civil_twilight_end": "2027-03-14T23:47:06+00:00",
+    "nautical_twilight_begin": "2027-03-14T10:34:58+00:00",
+    "nautical_twilight_end": "2027-03-15T00:11:07+00:00",
+    "astronomical_twilight_begin": "2027-03-14T10:10:57+00:00",
+    "astronomical_twilight_end": "2027-03-15T00:35:09+00:00"
+   }
+  },
+  {
+   "lat": -0.1807,
+   "lng": -78.4678,
+   "date": "2027-11-07",
+   "results": {
+    "sunrise": "2027-11-07T10:53:46+00:00",
+    "sunset": "2027-11-07T23:01:18+00:00",
+    "solar_noon": "2027-11-07T16:57:32+00:00",
+    "day_length": 43652,
+    "civil_twilight_begin": "2027-11-07T10:32:18+00:00",
+    "civil_twilight_end": "2027-11-07T23:22:46+00:00",
+    "nautical_twilight_begin": "2027-11-07T10:07:16+00:00",
+    "nautical_twilight_end": "2027-11-07T23:47:49+00:00",
+    "astronomical_twilight_begin": "2027-11-07T09:42:10+00:00",
+    "astronomical_twilight_end": "2027-11-08T00:12:54+00:00"
+   }
+  },
+  {
+   "lat": 64.1466,
+   "lng": -21.9426,
+   "date": "2026-12-21",
+   "results": {
+    "sunrise": "2026-12-21T11:21:55+00:00",
+    "sunset": "2026-12-21T15:29:48+00:00",
+    "solar_noon": "2026-12-21T13:25:51+00:00",
+    "day_length": 14873,
+    "civil_twilight_begin": "2026-12-21T10:03:02+00:00",
+    "civil_twilight_end": "2026-12-21T16:48:41+00:00",
+    "nautical_twilight_begin": "2026-12-21T08:53:56+00:00",
+    "nautical_twilight_end": "2026-12-21T17:57:47+00:00",
+    "astronomical_twilight_begin": "2026-12-21T07:53:56+00:00",
+    "astronomical_twilight_end": "2026-12-21T18:57:47+00:00"
+   }
+  },
+  {
+   "lat": 64.1466,
+   "lng": -21.9426,
+   "date": "2027-03-20",
+   "results": {
+    "sunrise": "2027-03-20T07:28:24+00:00",
+    "sunset": "2027-03-20T19:42:08+00:00",
+    "solar_noon": "2027-03-20T13:35:16+00:00",
+    "day_length": 44024,
+    "civil_twilight_begin": "2027-03-20T06:40:46+00:00",
+    "civil_twilight_end": "2027-03-20T20:29:47+00:00",
+    "nautical_twilight_begin": "2027-03-20T05:42:26+00:00",
+    "nautical_twilight_end": "2027-03-20T21:28:06+00:00",
+    "astronomical_twilight_begin": "2027-03-20T04:36:06+00:00",
+    "astronomical_twilight_end": "2027-03-20T22:34:27+00:00"
+   }
+  },
+  {
+   "lat": 64.1466,
+   "lng": -21.9426,
+   "date": "2027-06-21",
+   "results": {
+    "sunrise": "2027-06-21T02:54:54+00:00",
+    "sunset": "2027-06-22T00:04:12+00:00",
+    "solar_noon": "2027-06-21T13:29:33+00:00",
+    "day_length": 76158,
+    "civil_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "civil_twilight_end": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_end": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_end": "1970-01-01T00:00:01+00:00"
+   }
+  },
+  {
+   "lat": 64.1466,
+   "lng": -21.9426,
+   "date": "2027-09-22",
+   "results": {
+    "sunrise": "2027-09-22T07:10:33+00:00",
+    "sunset": "2027-09-22T19:30:32+00:00",
+    "solar_noon": "2027-09-22T13:20:32+00:00",
+    "day_length": 44399,
+    "civil_twilight_begin": "2027-09-22T06:22:47+00:00",
+    "civil_twilight_end": "2027-09-22T20:18:17+00:00",
+    "nautical_twilight_begin": "2027-09-22T05:24:07+00:00",
+    "nautical_twilight_end": "2027-09-22T21:16:57+00:00",
+    "astronomical_twilight_begin": "2027-09-22T04:16:54+00:00",
+    "astronomical_twilight_end": "2027-09-22T22:24:11+00:00"
+   }
+  },
+  {
+   "lat": 64.1466,
+   "lng": -21.9426,
+   "date": "2027-03-14",
+   "results": {
+    "sunrise": "2027-03-14T07:49:42+00:00",
+    "sunset": "2027-03-14T19:24:16+00:00",
+    "solar_noon": "2027-03-14T13:36:59+00:00",
+    "day_length": 41674,
+    "civil_twilight_begin": "2027-03-14T07:02:24+00:00",
+    "civil_twilight_end": "2027-03-14T20:11:35+00:00",
+    "nautical_twilight_begin": "2027-03-14T06:05:45+00:00",
+    "nautical_twilight_end": "2027-03-14T21:08:14+00:00",
+    "astronomical_twilight_begin": "2027-03-14T05:03:48+00:00",
+    "astronomical_twilight_end": "2027-03-14T22:10:11+00:00"
+   }
+  },
+  {
+   "lat": 64.1466,
+   "lng": -21.9426,
+   "date": "2027-11-07",
+   "results": {
+    "sunrise": "2027-11-07T09:29:56+00:00",
+    "sunset": "2027-11-07T16:52:56+00:00",
+    "solar_noon": "2027-11-07T13:11:26+00:00",
+    "day_length": 26580,
+    "civil_twilight_begin": "2027-11-07T08:34:21+00:00",
+    "civil_twilight_end": "2027-11-07T17:48:30+00:00",
+    "nautical_twilight_begin": "2027-11-07T07:35:59+00:00",
+    "nautical_twilight_end": "2027-11-07T18:46:52+00:00",
+    "astronomical_twilight_begin": "2027-11-07T06:40:29+00:00",
+    "astronomical_twilight_end": "2027-11-07T19:42:22+00:00"
+   }
+  },
+  {
+   "lat": -36.8485,
+   "lng": 174.7633,
+   "date": "2026-12-21",
+   "results": {
+    "sunrise": "2026-12-20T16:58:00+00:00",
+    "sunset": "2026-12-21T07:39:31+00:00",
+    "solar_noon": "2026-12-21T00:18:46+00:00",
+    "day_length": 52891,
+    "civil_twilight_begin": "2026-12-20T16:27:21+00:00",
+    "civil_twilight_end": "2026-12-21T08:10:10+00:00",
+    "nautical_twilight_begin": "2026-12-20T15:48:59+00:00",
+    "nautical_twilight_end": "2026-12-21T08:48:32+00:00",
+    "astronomical_twilight_begin": "2026-12-20T15:05:53+00:00",
+    "astronomical_twilight_end": "2026-12-21T09:31:38+00:00"
+   }
+  },
+  {
+   "lat": -36.8485,
+   "lng": 174.7633,
+   "date": "2027-03-20",
+   "results": {
+    "sunrise": "2027-03-19T18:23:22+00:00",
+    "sunset": "2027-03-20T06:33:51+00:00",
+    "solar_noon": "2027-03-20T00:28:36+00:00",
+    "day_length": 43829,
+    "civil_twilight_begin": "2027-03-19T17:57:35+00:00",
+    "civil_twilight_end": "2027-03-20T06:59:38+00:00",
+    "nautical_twilight_begin": "2027-03-19T17:27:21+00:00",
+    "nautical_twilight_end": "2027-03-20T07:29:52+00:00",
+    "astronomical_twilight_begin": "2027-03-19T16:56:40+00:00",
+    "astronomical_twilight_end": "2027-03-20T08:00:33+00:00"
+   }
+  },
+  {
+   "lat": -36.8485,
+   "lng": 174.7633,
+   "date": "2027-06-21",
+   "results": {
+    "sunrise": "2027-06-20T19:33:35+00:00",
+    "sunset": "2027-06-21T05:11:38+00:00",
+    "solar_noon": "2027-06-21T00:22:37+00:00",
+    "day_length": 34683,
+    "civil_twilight_begin": "2027-06-20T19:04:40+00:00",
+    "civil_twilight_end": "2027-06-21T05:40:33+00:00",
+    "nautical_twilight_begin": "2027-06-20T18:32:10+00:00",
+    "nautical_twilight_end": "2027-06-21T06:13:04+00:00",
+    "astronomical_twilight_begin": "2027-06-20T18:00:34+00:00",
+    "astronomical_twilight_end": "2027-06-21T06:44:39+00:00"
+   }
+  },
+  {
+   "lat": -36.8485,
+   "lng": 174.7633,
+   "date": "2027-09-22",
+   "results": {
+    "sunrise": "2027-09-21T18:11:06+00:00",
+    "sunset": "2027-09-22T06:16:43+00:00",
+    "solar_noon": "2027-09-22T00:13:54+00:00",
+    "day_length": 43537,
+    "civil_twilight_begin": "2027-09-21T17:45:20+00:00",
+    "civil_twilight_end": "2027-09-22T06:42:29+00:00",
+    "nautical_twilight_begin": "2027-09-21T17:15:09+00:00",
+    "nautical_twilight_end": "2027-09-22T07:12:40+00:00",
+    "astronomical_twilight_begin": "2027-09-21T16:44:36+00:00",
+    "astronomical_twilight_end": "2027-09-22T07:43:13+00:00"
+   }
+  },
+  {
+   "lat": -36.8485,
+   "lng": 174.7633,
+   "date": "2027-03-14",
+   "results": {
+    "sunrise": "2027-03-13T18:17:57+00:00",
+    "sunset": "2027-03-14T06:42:41+00:00",
+    "solar_noon": "2027-03-14T00:30:19+00:00",
+    "day_length": 44684,
+    "civil_twilight_begin": "2027-03-13T17:52:04+00:00",
+    "civil_twilight_end": "2027-03-14T07:08:34+00:00",
+    "nautical_twilight_begin": "2027-03-13T17:21:35+00:00",
+    "nautical_twilight_end": "2027-03-14T07:39:03+00:00",
+    "astronomical_twilight_begin": "2027-03-13T16:50:29+00:00",
+    "astronomical_twilight_end": "2027-03-14T08:10:09+00:00"
+   }
+  },
+  {
+   "lat": -36.8485,
+   "lng": 174.7633,
+   "date": "2027-11-07",
+   "results": {
+    "sunrise": "2027-11-06T17:09:54+00:00",
+    "sunset": "2027-11-07T06:59:15+00:00",
+    "solar_noon": "2027-11-07T00:04:34+00:00",
+    "day_length": 49761,
+    "civil_twilight_begin": "2027-11-06T16:41:54+00:00",
+    "civil_twilight_end": "2027-11-07T07:27:15+00:00",
+    "nautical_twilight_begin": "2027-11-06T16:07:53+00:00",
+    "nautical_twilight_end": "2027-11-07T08:01:16+00:00",
+    "astronomical_twilight_begin": "2027-11-06T15:31:37+00:00",
+    "astronomical_twilight_end": "2027-11-07T08:37:32+00:00"
+   }
+  },
+  {
+   "lat": 21.3069,
+   "lng": -157.8583,
+   "date": "2026-12-21",
+   "results": {
+    "sunrise": "2026-12-21T17:04:36+00:00",
+    "sunset": "2026-12-22T03:54:49+00:00",
+    "solar_noon": "2026-12-21T22:29:43+00:00",
+    "day_length": 39013,
+    "civil_twilight_begin": "2026-12-21T16:40:26+00:00",
+    "civil_twilight_end": "2026-12-22T04:18:59+00:00",
+    "nautical_twilight_begin": "2026-12-21T16:12:42+00:00",
+    "nautical_twilight_end": "2026-12-22T04:46:43+00:00",
+    "astronomical_twilight_begin": "2026-12-21T15:45:20+00:00",
+    "astronomical_twilight_end": "2026-12-22T05:14:05+00:00"
+   }
+  },
+  {
+   "lat": 21.3069,
+   "lng": -157.8583,
+   "date": "2027-03-20",
+   "results": {
+    "sunrise": "2027-03-20T16:35:07+00:00",
+    "sunset": "2027-03-21T04:42:32+00:00",
+    "solar_noon": "2027-03-20T22:38:49+00:00",
+    "day_length": 43645,
+    "civil_twilight_begin": "2027-03-20T16:13:00+00:00",
+    "civil_twilight_end": "2027-03-21T05:04:39+00:00",
+    "nautical_twilight_begin": "2027-03-20T15:47:11+00:00",
+    "nautical_twilight_end": "2027-03-21T05:30:28+00:00",
+    "astronomical_twilight_begin": "2027-03-20T15:21:17+00:00",
+    "astronomical_twilight_end": "2027-03-21T05:56:22+00:00"
+   }
+  },
+  {
+   "lat": 21.3069,
+   "lng": -157.8583,
+   "date": "2027-06-21",
+   "results": {
+    "sunrise": "2027-06-21T15:50:21+00:00",
+    "sunset": "2027-06-22T05:16:15+00:00",
+    "solar_noon": "2027-06-21T22:33:18+00:00",
+    "day_length": 48354,
+    "civil_twilight_begin": "2027-06-21T15:25:33+00:00",
+    "civil_twilight_end": "2027-06-22T05:41:03+00:00",
+    "nautical_twilight_begin": "2027-06-21T14:55:54+00:00",
+    "nautical_twilight_end": "2027-06-22T06:10:42+00:00",
+    "astronomical_twilight_begin": "2027-06-21T14:25:07+00:00",
+    "astronomical_twilight_end": "2027-06-22T06:41:29+00:00"
+   }
+  },
+  {
+   "lat": 21.3069,
+   "lng": -157.8583,
+   "date": "2027-09-22",
+   "results": {
+    "sunrise": "2027-09-22T16:20:14+00:00",
+    "sunset": "2027-09-23T04:27:54+00:00",
+    "solar_noon": "2027-09-22T22:24:04+00:00",
+    "day_length": 43660,
+    "civil_twilight_begin": "2027-09-22T15:58:07+00:00",
+    "civil_twilight_end": "2027-09-23T04:50:01+00:00",
+    "nautical_twilight_begin": "2027-09-22T15:32:18+00:00",
+    "nautical_twilight_end": "2027-09-23T05:15:50+00:00",
+    "astronomical_twilight_begin": "2027-09-22T15:06:23+00:00",
+    "astronomical_twilight_end": "2027-09-23T05:41:45+00:00"
+   }
+  },
+  {
+   "lat": 21.3069,
+   "lng": -157.8583,
+   "date": "2027-03-14",
+   "results": {
+    "sunrise": "2027-03-14T16:40:32+00:00",
+    "sunset": "2027-03-15T04:40:34+00:00",
+    "solar_noon": "2027-03-14T22:40:33+00:00",
+    "day_length": 43202,
+    "civil_twilight_begin": "2027-03-14T16:18:26+00:00",
+    "civil_twilight_end": "2027-03-15T05:02:40+00:00",
+    "nautical_twilight_begin": "2027-03-14T15:52:40+00:00",
+    "nautical_twilight_end": "2027-03-15T05:28:26+00:00",
+    "astronomical_twilight_begin": "2027-03-14T15:26:51+00:00",
+    "astronomical_twilight_end": "2027-03-15T05:54:15+00:00"
+   }
+  },
+  {
+   "lat": 21.3069,
+   "lng": -157.8583,
+   "date": "2027-11-07",
+   "results": {
+    "sunrise": "2027-11-07T16:37:40+00:00",
+    "sunset": "2027-11-08T03:52:33+00:00",
+    "solar_noon": "2027-11-07T22:15:07+00:00",
+    "day_length": 40493,
+    "civil_twilight_begin": "2027-11-07T16:14:39+00:00",
+    "civil_twilight_end": "2027-11-08T04:15:35+00:00",
+    "nautical_twilight_begin": "2027-11-07T15:48:04+00:00",
+    "nautical_twilight_end": "2027-11-08T04:42:09+00:00",
+    "astronomical_twilight_begin": "2027-11-07T15:21:43+00:00",
+    "astronomical_twilight_end": "2027-11-08T05:08:30+00:00"
+   }
+  },
+  {
+   "lat": 69.6492,
+   "lng": 18.9553,
+   "date": "2026-12-21",
+   "results": {
+    "sunrise": "1970-01-01T00:00:00+00:00",
+    "sunset": "1970-01-01T00:00:00+00:00",
+    "solar_noon": "2026-12-21T10:42:13+00:00",
+    "day_length": 0,
+    "civil_twilight_begin": "2026-12-21T08:31:12+00:00",
+    "civil_twilight_end": "2026-12-21T12:53:13+00:00",
+    "nautical_twilight_begin": "2026-12-21T06:46:45+00:00",
+    "nautical_twilight_end": "2026-12-21T14:37:41+00:00",
+    "astronomical_twilight_begin": "2026-12-21T05:28:24+00:00",
+    "astronomical_twilight_end": "2026-12-21T15:56:01+00:00"
+   }
+  },
+  {
+   "lat": 69.6492,
+   "lng": 18.9553,
+   "date": "2027-03-20",
+   "results": {
+    "sunrise": "2027-03-20T04:43:38+00:00",
+    "sunset": "2027-03-20T16:59:48+00:00",
+    "solar_noon": "2027-03-20T10:51:43+00:00",
+    "day_length": 44170,
+    "civil_twilight_begin": "2027-03-20T03:43:32+00:00",
+    "civil_twilight_end": "2027-03-20T17:59:53+00:00",
+    "nautical_twilight_begin": "2027-03-20T02:26:58+00:00",
+    "nautical_twilight_end": "2027-03-20T19:16:27+00:00",
+    "astronomical_twilight_begin": "2027-03-20T00:44:36+00:00",
+    "astronomical_twilight_end": "2027-03-20T20:58:49+00:00"
+   }
+  },
+  {
+   "lat": 69.6492,
+   "lng": 18.9553,
+   "date": "2027-06-21",
+   "results": {
+    "sunrise": "1970-01-01T00:00:01+00:00",
+    "sunset": "1970-01-01T00:00:01+00:00",
+    "solar_noon": "2027-06-21T10:45:56+00:00",
+    "day_length": 0,
+    "civil_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "civil_twilight_end": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_end": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_end": "1970-01-01T00:00:01+00:00"
+   }
+  },
+  {
+   "lat": 69.6492,
+   "lng": 18.9553,
+   "date": "2027-09-22",
+   "results": {
+    "sunrise": "2027-09-22T04:23:52+00:00",
+    "sunset": "2027-09-22T16:50:07+00:00",
+    "solar_noon": "2027-09-22T10:36:59+00:00",
+    "day_length": 44775,
+    "civil_twilight_begin": "2027-09-22T03:23:30+00:00",
+    "civil_twilight_end": "2027-09-22T17:50:29+00:00",
+    "nautical_twilight_begin": "2027-09-22T02:05:55+00:00",
+    "nautical_twilight_end": "2027-09-22T19:08:04+00:00",
+    "astronomical_twilight_begin": "2027-09-22T00:18:39+00:00",
+    "astronomical_twilight_end": "2027-09-22T20:55:19+00:00"
+   }
+  },
+  {
+   "lat": 69.6492,
+   "lng": 18.9553,
+   "date": "2027-03-14",
+   "results": {
+    "sunrise": "2027-03-14T05:10:57+00:00",
+    "sunset": "2027-03-14T16:35:55+00:00",
+    "solar_noon": "2027-03-14T10:53:26+00:00",
+    "day_length": 41098,
+    "civil_twilight_begin": "2027-03-14T04:11:33+00:00",
+    "civil_twilight_end": "2027-03-14T17:35:19+00:00",
+    "nautical_twilight_begin": "2027-03-14T02:58:52+00:00",
+    "nautical_twilight_end": "2027-03-14T18:47:59+00:00",
+    "astronomical_twilight_begin": "2027-03-14T01:31:54+00:00",
+    "astronomical_twilight_end": "2027-03-14T20:14:58+00:00"
+   }
+  },
+  {
+   "lat": 69.6492,
+   "lng": 18.9553,
+   "date": "2027-11-07",
+   "results": {
+    "sunrise": "2027-11-07T07:39:36+00:00",
+    "sunset": "2027-11-07T13:16:04+00:00",
+    "solar_noon": "2027-11-07T10:27:50+00:00",
+    "day_length": 20188,
+    "civil_twilight_begin": "2027-11-07T06:20:59+00:00",
+    "civil_twilight_end": "2027-11-07T14:34:41+00:00",
+    "nautical_twilight_begin": "2027-11-07T05:05:38+00:00",
+    "nautical_twilight_end": "2027-11-07T15:50:01+00:00",
+    "astronomical_twilight_begin": "2027-11-07T03:55:57+00:00",
+    "astronomical_twilight_end": "2027-11-07T16:59:42+00:00"
+   }
+  },
+  {
+   "lat": 18.4043,
+   "lng": -170.9961,
+   "date": "2027-07-18",
+   "results": {
+    "sunrise": "2027-07-18T16:57:11+00:00",
+    "sunset": "2027-07-19T06:03:22+00:00",
+    "solar_noon": "2027-07-18T23:30:16+00:00",
+    "day_length": 47171,
+    "civil_twilight_begin": "2027-07-18T16:33:31+00:00",
+    "civil_twilight_end": "2027-07-19T06:27:02+00:00",
+    "nautical_twilight_begin": "2027-07-18T16:05:26+00:00",
+    "nautical_twilight_end": "2027-07-19T06:55:07+00:00",
+    "astronomical_twilight_begin": "2027-07-18T15:36:37+00:00",
+    "astronomical_twilight_end": "2027-07-19T07:23:56+00:00"
+   }
+  },
+  {
+   "lat": -33.6743,
+   "lng": -129.7663,
+   "date": "2026-07-29",
+   "results": {
+    "sunrise": "2026-07-29T15:32:56+00:00",
+    "sunset": "2026-07-30T01:58:10+00:00",
+    "solar_noon": "2026-07-29T20:45:33+00:00",
+    "day_length": 37514,
+    "civil_twilight_begin": "2026-07-29T15:06:33+00:00",
+    "civil_twilight_end": "2026-07-30T02:24:33+00:00",
+    "nautical_twilight_begin": "2026-07-29T14:36:29+00:00",
+    "nautical_twilight_end": "2026-07-30T02:54:37+00:00",
+    "astronomical_twilight_begin": "2026-07-29T14:06:56+00:00",
+    "astronomical_twilight_end": "2026-07-30T03:24:11+00:00"
+   }
+  },
+  {
+   "lat": 23.3243,
+   "lng": 141.1846,
+   "date": "2026-06-28",
+   "results": {
+    "sunrise": "2026-06-27T19:51:38+00:00",
+    "sunset": "2026-06-28T09:25:20+00:00",
+    "solar_noon": "2026-06-28T02:38:29+00:00",
+    "day_length": 48822,
+    "civil_twilight_begin": "2026-06-27T19:26:23+00:00",
+    "civil_twilight_end": "2026-06-28T09:50:35+00:00",
+    "nautical_twilight_begin": "2026-06-27T18:56:07+00:00",
+    "nautical_twilight_end": "2026-06-28T10:20:52+00:00",
+    "astronomical_twilight_begin": "2026-06-27T18:24:31+00:00",
+    "astronomical_twilight_end": "2026-06-28T10:52:28+00:00"
+   }
+  },
+  {
+   "lat": 11.945,
+   "lng": -168.5582,
+   "date": "2026-07-11",
+   "results": {
+    "sunrise": "2026-07-11T16:56:29+00:00",
+    "sunset": "2026-07-12T05:43:12+00:00",
+    "solar_noon": "2026-07-11T23:19:50+00:00",
+    "day_length": 46003,
+    "civil_twilight_begin": "2026-07-11T16:33:32+00:00",
+    "civil_twilight_end": "2026-07-12T06:06:09+00:00",
+    "nautical_twilight_begin": "2026-07-11T16:06:29+00:00",
+    "nautical_twilight_end": "2026-07-12T06:33:12+00:00",
+    "astronomical_twilight_begin": "2026-07-11T15:38:58+00:00",
+    "astronomical_twilight_end": "2026-07-12T07:00:43+00:00"
+   }
+  },
+  {
+   "lat": -37.1398,
+   "lng": 1.9279,
+   "date": "2026-02-24",
+   "results": {
+    "sunrise": "2026-02-24T05:32:25+00:00",
+    "sunset": "2026-02-24T18:38:29+00:00",
+    "solar_noon": "2026-02-24T12:05:27+00:00",
+    "day_length": 47164,
+    "civil_twilight_begin": "2026-02-24T05:05:44+00:00",
+    "civil_twilight_end": "2026-02-24T19:05:10+00:00",
+    "nautical_twilight_begin": "2026-02-24T04:33:52+00:00",
+    "nautical_twilight_end": "2026-02-24T19:37:02+00:00",
+    "astronomical_twilight_begin": "2026-02-24T04:00:46+00:00",
+    "astronomical_twilight_end": "2026-02-24T20:10:08+00:00"
+   }
+  },
+  {
+   "lat": 8.0843,
+   "lng": 77.7671,
+   "date": "2028-05-09",
+   "results": {
+    "sunrise": "2028-05-09T00:31:30+00:00",
+    "sunset": "2028-05-09T12:59:15+00:00",
+    "solar_noon": "2028-05-09T06:45:22+00:00",
+    "day_length": 44865,
+    "civil_twilight_begin": "2028-05-09T00:09:35+00:00",
+    "civil_twilight_end": "2028-05-09T13:21:10+00:00",
+    "nautical_twilight_begin": "2028-05-08T23:43:54+00:00",
+    "nautical_twilight_end": "2028-05-09T13:46:51+00:00",
+    "astronomical_twilight_begin": "2028-05-08T23:17:59+00:00",
+    "astronomical_twilight_end": "2028-05-09T14:12:45+00:00"
+   }
+  },
+  {
+   "lat": -36.9018,
+   "lng": 32.1356,
+   "date": "2026-01-14",
+   "results": {
+    "sunrise": "2026-01-14T02:47:42+00:00",
+    "sunset": "2026-01-14T17:13:14+00:00",
+    "solar_noon": "2026-01-14T10:00:28+00:00",
+    "day_length": 51932,
+    "civil_twilight_begin": "2026-01-14T02:17:58+00:00",
+    "civil_twilight_end": "2026-01-14T17:42:58+00:00",
+    "nautical_twilight_begin": "2026-01-14T01:41:08+00:00",
+    "nautical_twilight_end": "2026-01-14T18:19:48+00:00",
+    "astronomical_twilight_begin": "2026-01-14T01:00:33+00:00",
+    "astronomical_twilight_end": "2026-01-14T19:00:23+00:00"
+   }
+  },
+  {
+   "lat": 34.1626,
+   "lng": -122.5226,
+   "date": "2028-05-15",
+   "results": {
+    "sunrise": "2028-05-15T13:07:31+00:00",
+    "sunset": "2028-05-16T03:05:25+00:00",
+    "solar_noon": "2028-05-15T20:06:28+00:00",
+    "day_length": 50274,
+    "civil_twilight_begin": "2028-05-15T12:39:48+00:00",
+    "civil_twilight_end": "2028-05-16T03:33:08+00:00",
+    "nautical_twilight_begin": "2028-05-15T12:06:05+00:00",
+    "nautical_twilight_end": "2028-05-16T04:06:51+00:00",
+    "astronomical_twilight_begin": "2028-05-15T11:30:02+00:00",
+    "astronomical_twilight_end": "2028-05-16T04:42:54+00:00"
+   }
+  },
+  {
+   "lat": -21.0869,
+   "lng": -124.0274,
+   "date": "2027-11-21",
+   "results": {
+    "sunrise": "2027-11-21T13:25:47+00:00",
+    "sunset": "2027-11-22T02:38:11+00:00",
+    "solar_noon": "2027-11-21T20:01:59+00:00",
+    "day_length": 47544,
+    "civil_twilight_begin": "2027-11-21T13:01:49+00:00",
+    "civil_twilight_end": "2027-11-22T03:02:09+00:00",
+    "nautical_twilight_begin": "2027-11-21T12:33:17+00:00",
+    "nautical_twilight_end": "2027-11-22T03:30:41+00:00",
+    "astronomical_twilight_begin": "2027-11-21T12:03:54+00:00",
+    "astronomical_twilight_end": "2027-11-22T04:00:04+00:00"
+   }
+  },
+  {
+   "lat": -52.5082,
+   "lng": -43.2262,
+   "date": "2028-01-06",
+   "results": {
+    "sunrise": "2028-01-06T06:40:33+00:00",
+    "sunset": "2028-01-06T23:16:36+00:00",
+    "solar_noon": "2028-01-06T14:58:34+00:00",
+    "day_length": 59763,
+    "civil_twilight_begin": "2028-01-06T05:52:25+00:00",
+    "civil_twilight_end": "2028-01-07T00:04:44+00:00",
+    "nautical_twilight_begin": "2028-01-06T04:36:43+00:00",
+    "nautical_twilight_end": "2028-01-07T01:20:26+00:00",
+    "astronomical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_end": "1970-01-01T00:00:01+00:00"
+   }
+  },
+  {
+   "lat": 45.8693,
+   "lng": 37.3414,
+   "date": "2026-03-30",
+   "results": {
+    "sunrise": "2026-03-30T03:14:19+00:00",
+    "sunset": "2026-03-30T15:55:54+00:00",
+    "solar_noon": "2026-03-30T09:35:07+00:00",
+    "day_length": 45695,
+    "civil_twilight_begin": "2026-03-30T02:44:21+00:00",
+    "civil_twilight_end": "2026-03-30T16:25:53+00:00",
+    "nautical_twilight_begin": "2026-03-30T02:08:37+00:00",
+    "nautical_twilight_end": "2026-03-30T17:01:36+00:00",
+    "astronomical_twilight_begin": "2026-03-30T01:31:23+00:00",
+    "astronomical_twilight_end": "2026-03-30T17:38:51+00:00"
+   }
+  },
+  {
+   "lat": 30.3246,
+   "lng": 13.0421,
+   "date": "2028-02-15",
+   "results": {
+    "sunrise": "2028-02-15T05:48:17+00:00",
+    "sunset": "2028-02-15T16:55:35+00:00",
+    "solar_noon": "2028-02-15T11:21:56+00:00",
+    "day_length": 40038,
+    "civil_twilight_begin": "2028-02-15T05:23:49+00:00",
+    "civil_twilight_end": "2028-02-15T17:20:03+00:00",
+    "nautical_twilight_begin": "2028-02-15T04:55:37+00:00",
+    "nautical_twilight_end": "2028-02-15T17:48:15+00:00",
+    "astronomical_twilight_begin": "2028-02-15T04:27:39+00:00",
+    "astronomical_twilight_end": "2028-02-15T18:16:13+00:00"
+   }
+  },
+  {
+   "lat": -55.5984,
+   "lng": -74.4558,
+   "date": "2028-01-11",
+   "results": {
+    "sunrise": "2028-01-11T08:34:33+00:00",
+    "sunset": "2028-01-12T01:36:41+00:00",
+    "solar_noon": "2028-01-11T17:05:37+00:00",
+    "day_length": 61328,
+    "civil_twilight_begin": "2028-01-11T07:39:22+00:00",
+    "civil_twilight_end": "2028-01-12T02:31:52+00:00",
+    "nautical_twilight_begin": "2028-01-11T05:51:07+00:00",
+    "nautical_twilight_end": "2028-01-12T04:20:08+00:00",
+    "astronomical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_end": "1970-01-01T00:00:01+00:00"
+   }
+  },
+  {
+   "lat": 10.2105,
+   "lng": 73.6459,
+   "date": "2026-04-04",
+   "results": {
+    "sunrise": "2026-04-04T01:00:50+00:00",
+    "sunset": "2026-04-04T13:16:04+00:00",
+    "solar_noon": "2026-04-04T07:08:27+00:00",
+    "day_length": 44114,
+    "civil_twilight_begin": "2026-04-04T00:39:46+00:00",
+    "civil_twilight_end": "2026-04-04T13:37:08+00:00",
+    "nautical_twilight_begin": "2026-04-04T00:15:10+00:00",
+    "nautical_twilight_end": "2026-04-04T14:01:44+00:00",
+    "astronomical_twilight_begin": "2026-04-03T23:50:29+00:00",
+    "astronomical_twilight_end": "2026-04-04T14:26:24+00:00"
+   }
+  },
+  {
+   "lat": 21.2868,
+   "lng": 98.3046,
+   "date": "2026-06-13",
+   "results": {
+    "sunrise": "2026-06-12T22:44:20+00:00",
+    "sunset": "2026-06-13T12:09:18+00:00",
+    "solar_noon": "2026-06-13T05:26:49+00:00",
+    "day_length": 48298,
+    "civil_twilight_begin": "2026-06-12T22:19:36+00:00",
+    "civil_twilight_end": "2026-06-13T12:34:02+00:00",
+    "nautical_twilight_begin": "2026-06-12T21:50:02+00:00",
+    "nautical_twilight_end": "2026-06-13T13:03:36+00:00",
+    "astronomical_twilight_begin": "2026-06-12T21:19:22+00:00",
+    "astronomical_twilight_end": "2026-06-13T13:34:16+00:00"
+   }
+  },
+  {
+   "lat": 46.9019,
+   "lng": 131.9341,
+   "date": "2028-02-18",
+   "results": {
+    "sunrise": "2028-02-17T22:12:42+00:00",
+    "sunset": "2028-02-18T08:39:42+00:00",
+    "solar_noon": "2028-02-18T03:26:12+00:00",
+    "day_length": 37620,
+    "civil_twilight_begin": "2028-02-17T21:41:40+00:00",
+    "civil_twilight_end": "2028-02-18T09:10:44+00:00",
+    "nautical_twilight_begin": "2028-02-17T21:06:12+00:00",
+    "nautical_twilight_end": "2028-02-18T09:46:12+00:00",
+    "astronomical_twilight_begin": "2028-02-17T20:31:03+00:00",
+    "astronomical_twilight_end": "2028-02-18T10:21:21+00:00"
+   }
+  },
+  {
+   "lat": -29.3075,
+   "lng": 48.8464,
+   "date": "2028-01-18",
+   "results": {
+    "sunrise": "2028-01-18T02:01:47+00:00",
+    "sunset": "2028-01-18T15:47:50+00:00",
+    "solar_noon": "2028-01-18T08:54:49+00:00",
+    "day_length": 49563,
+    "civil_twilight_begin": "2028-01-18T01:35:31+00:00",
+    "civil_twilight_end": "2028-01-18T16:14:06+00:00",
+    "nautical_twilight_begin": "2028-01-18T01:03:46+00:00",
+    "nautical_twilight_end": "2028-01-18T16:45:51+00:00",
+    "astronomical_twilight_begin": "2028-01-18T00:30:17+00:00",
+    "astronomical_twilight_end": "2028-01-18T17:19:20+00:00"
+   }
+  },
+  {
+   "lat": -44.5297,
+   "lng": -52.1025,
+   "date": "2027-07-01",
+   "results": {
+    "sunrise": "2027-07-01T11:05:49+00:00",
+    "sunset": "2027-07-01T19:58:46+00:00",
+    "solar_noon": "2027-07-01T15:32:18+00:00",
+    "day_length": 31977,
+    "civil_twilight_begin": "2027-07-01T10:32:34+00:00",
+    "civil_twilight_end": "2027-07-01T20:32:01+00:00",
+    "nautical_twilight_begin": "2027-07-01T09:55:47+00:00",
+    "nautical_twilight_end": "2027-07-01T21:08:48+00:00",
+    "astronomical_twilight_begin": "2027-07-01T09:20:24+00:00",
+    "astronomical_twilight_end": "2027-07-01T21:44:11+00:00"
+   }
+  },
+  {
+   "lat": 26.6403,
+   "lng": 66.0772,
+   "date": "2026-05-27",
+   "results": {
+    "sunrise": "2026-05-27T00:43:32+00:00",
+    "sunset": "2026-05-27T14:22:09+00:00",
+    "solar_noon": "2026-05-27T07:32:51+00:00",
+    "day_length": 49117,
+    "civil_twilight_begin": "2026-05-27T00:17:53+00:00",
+    "civil_twilight_end": "2026-05-27T14:47:48+00:00",
+    "nautical_twilight_begin": "2026-05-26T23:47:03+00:00",
+    "nautical_twilight_end": "2026-05-27T15:18:39+00:00",
+    "astronomical_twilight_begin": "2026-05-26T23:14:43+00:00",
+    "astronomical_twilight_end": "2026-05-27T15:50:58+00:00"
+   }
+  },
+  {
+   "lat": 14.4053,
+   "lng": -118.3901,
+   "date": "2027-05-17",
+   "results": {
+    "sunrise": "2027-05-17T13:25:28+00:00",
+    "sunset": "2027-05-18T02:14:28+00:00",
+    "solar_noon": "2027-05-17T19:49:58+00:00",
+    "day_length": 46140,
+    "civil_twilight_begin": "2027-05-17T13:02:40+00:00",
+    "civil_twilight_end": "2027-05-18T02:37:17+00:00",
+    "nautical_twilight_begin": "2027-05-17T12:35:46+00:00",
+    "nautical_twilight_end": "2027-05-18T03:04:10+00:00",
+    "astronomical_twilight_begin": "2027-05-17T12:08:24+00:00",
+    "astronomical_twilight_end": "2027-05-18T03:31:32+00:00"
+   }
+  },
+  {
+   "lat": -44.4309,
+   "lng": -43.396,
+   "date": "2027-03-26",
+   "results": {
+    "sunrise": "2027-03-26T09:03:25+00:00",
+    "sunset": "2027-03-26T20:55:07+00:00",
+    "solar_noon": "2027-03-26T14:59:16+00:00",
+    "day_length": 42702,
+    "civil_twilight_begin": "2027-03-26T08:34:34+00:00",
+    "civil_twilight_end": "2027-03-26T21:23:58+00:00",
+    "nautical_twilight_begin": "2027-03-26T08:00:47+00:00",
+    "nautical_twilight_end": "2027-03-26T21:57:46+00:00",
+    "astronomical_twilight_begin": "2027-03-26T07:26:25+00:00",
+    "astronomical_twilight_end": "2027-03-26T22:32:07+00:00"
+   }
+  },
+  {
+   "lat": 24.3691,
+   "lng": 123.4267,
+   "date": "2026-04-25",
+   "results": {
+    "sunrise": "2026-04-24T21:16:07+00:00",
+    "sunset": "2026-04-25T10:12:31+00:00",
+    "solar_noon": "2026-04-25T03:44:19+00:00",
+    "day_length": 46584,
+    "civil_twilight_begin": "2026-04-24T20:52:33+00:00",
+    "civil_twilight_end": "2026-04-25T10:36:04+00:00",
+    "nautical_twilight_begin": "2026-04-24T20:24:41+00:00",
+    "nautical_twilight_end": "2026-04-25T11:03:56+00:00",
+    "astronomical_twilight_begin": "2026-04-24T19:56:11+00:00",
+    "astronomical_twilight_end": "2026-04-25T11:32:26+00:00"
+   }
+  },
+  {
+   "lat": -35.7657,
+   "lng": -168.4439,
+   "date": "2027-10-09",
+   "results": {
+    "sunrise": "2027-10-09T16:38:01+00:00",
+    "sunset": "2027-10-10T05:23:55+00:00",
+    "solar_noon": "2027-10-09T23:00:58+00:00",
+    "day_length": 45954,
+    "civil_twilight_begin": "2027-10-09T16:12:11+00:00",
+    "civil_twilight_end": "2027-10-10T05:49:45+00:00",
+    "nautical_twilight_begin": "2027-10-09T15:41:35+00:00",
+    "nautical_twilight_end": "2027-10-10T06:20:20+00:00",
+    "astronomical_twilight_begin": "2027-10-09T15:10:10+00:00",
+    "astronomical_twilight_end": "2027-10-10T06:51:46+00:00"
+   }
+  },
+  {
+   "lat": -13.0462,
+   "lng": -156.1721,
+   "date": "2027-10-07",
+   "results": {
+    "sunrise": "2027-10-07T16:03:39+00:00",
+    "sunset": "2027-10-08T04:21:15+00:00",
+    "solar_noon": "2027-10-07T22:12:27+00:00",
+    "day_length": 44256,
+    "civil_twilight_begin": "2027-10-07T15:42:21+00:00",
+    "civil_twilight_end": "2027-10-08T04:42:32+00:00",
+    "nautical_twilight_begin": "2027-10-07T15:17:28+00:00",
+    "nautical_twilight_end": "2027-10-08T05:07:25+00:00",
+    "astronomical_twilight_begin": "2027-10-07T14:52:29+00:00",
+    "astronomical_twilight_end": "2027-10-08T05:32:24+00:00"
+   }
+  },
+  {
+   "lat": -37.9333,
+   "lng": -0.2767,
+   "date": "2028-07-28",
+   "results": {
+    "sunrise": "2028-07-28T07:04:26+00:00",
+    "sunset": "2028-07-28T17:10:49+00:00",
+    "solar_noon": "2028-07-28T12:07:38+00:00",
+    "day_length": 36383,
+    "civil_twilight_begin": "2028-07-28T06:36:22+00:00",
+    "civil_twilight_end": "2028-07-28T17:38:53+00:00",
+    "nautical_twilight_begin": "2028-07-28T06:04:34+00:00",
+    "nautical_twilight_end": "2028-07-28T18:10:41+00:00",
+    "astronomical_twilight_begin": "2028-07-28T05:33:25+00:00",
+    "astronomical_twilight_end": "2028-07-28T18:41:51+00:00"
+   }
+  },
+  {
+   "lat": -47.141,
+   "lng": -129.7331,
+   "date": "2027-06-23",
+   "results": {
+    "sunrise": "2027-06-23T16:26:25+00:00",
+    "sunset": "2027-06-24T00:56:00+00:00",
+    "solar_noon": "2027-06-23T20:41:13+00:00",
+    "day_length": 30575,
+    "civil_twilight_begin": "2027-06-23T15:50:52+00:00",
+    "civil_twilight_end": "2027-06-24T01:31:33+00:00",
+    "nautical_twilight_begin": "2027-06-23T15:11:56+00:00",
+    "nautical_twilight_end": "2027-06-24T02:10:30+00:00",
+    "astronomical_twilight_begin": "2027-06-23T14:34:43+00:00",
+    "astronomical_twilight_end": "2027-06-24T02:47:43+00:00"
+   }
+  },
+  {
+   "lat": 32.6058,
+   "lng": -25.7638,
+   "date": "2028-03-28",
+   "results": {
+    "sunrise": "2028-03-28T07:35:20+00:00",
+    "sunset": "2028-03-28T20:00:31+00:00",
+    "solar_noon": "2028-03-28T13:47:55+00:00",
+    "day_length": 44711,
+    "civil_twilight_begin": "2028-03-28T07:10:44+00:00",
+    "civil_twilight_end": "2028-03-28T20:25:07+00:00",
+    "nautical_twilight_begin": "2028-03-28T06:41:49+00:00",
+    "nautical_twilight_end": "2028-03-28T20:54:02+00:00",
+    "astronomical_twilight_begin": "2028-03-28T06:12:26+00:00",
+    "astronomical_twilight_end": "2028-03-28T21:23:25+00:00"
+   }
+  },
+  {
+   "lat": -18.2165,
+   "lng": 179.0373,
+   "date": "2026-10-11",
+   "results": {
+    "sunrise": "2026-10-11T17:37:54+00:00",
+    "sunset": "2026-10-12T06:03:30+00:00",
+    "solar_noon": "2026-10-11T23:50:42+00:00",
+    "day_length": 44736,
+    "civil_twilight_begin": "2026-10-11T17:15:58+00:00",
+    "civil_twilight_end": "2026-10-12T06:25:26+00:00",
+    "nautical_twilight_begin": "2026-10-11T16:50:17+00:00",
+    "nautical_twilight_end": "2026-10-12T06:51:07+00:00",
+    "astronomical_twilight_begin": "2026-10-11T16:24:23+00:00",
+    "astronomical_twilight_end": "2026-10-12T07:17:01+00:00"
+   }
+  },
+  {
+   "lat": 1.2575,
+   "lng": -147.2726,
+   "date": "2026-04-07",
+   "results": {
+    "sunrise": "2026-04-07T15:47:02+00:00",
+    "sunset": "2026-04-08T03:55:09+00:00",
+    "solar_noon": "2026-04-07T21:51:06+00:00",
+    "day_length": 43687,
+    "civil_twilight_begin": "2026-04-07T15:26:16+00:00",
+    "civil_twilight_end": "2026-04-08T04:15:55+00:00",
+    "nautical_twilight_begin": "2026-04-07T15:02:04+00:00",
+    "nautical_twilight_end": "2026-04-08T04:40:07+00:00",
+    "astronomical_twilight_begin": "2026-04-07T14:37:50+00:00",
+    "astronomical_twilight_end": "2026-04-08T05:04:21+00:00"
+   }
+  },
+  {
+   "lat": 47.6656,
+   "lng": -124.9771,
+   "date": "2026-11-24",
+   "results": {
+    "sunrise": "2026-11-24T15:38:37+00:00",
+    "sunset": "2026-11-25T00:34:44+00:00",
+    "solar_noon": "2026-11-24T20:06:41+00:00",
+    "day_length": 32167,
+    "civil_twilight_begin": "2026-11-24T15:04:10+00:00",
+    "civil_twilight_end": "2026-11-25T01:09:11+00:00",
+    "nautical_twilight_begin": "2026-11-24T14:26:00+00:00",
+    "nautical_twilight_end": "2026-11-25T01:47:22+00:00",
+    "astronomical_twilight_begin": "2026-11-24T13:49:11+00:00",
+    "astronomical_twilight_end": "2026-11-25T02:24:11+00:00"
+   }
+  },
+  {
+   "lat": 38.5545,
+   "lng": -28.0224,
+   "date": "2026-05-11",
+   "results": {
+    "sunrise": "2026-05-11T06:43:47+00:00",
+    "sunset": "2026-05-11T20:53:09+00:00",
+    "solar_noon": "2026-05-11T13:48:28+00:00",
+    "day_length": 50962,
+    "civil_twilight_begin": "2026-05-11T06:14:22+00:00",
+    "civil_twilight_end": "2026-05-11T21:22:34+00:00",
+    "nautical_twilight_begin": "2026-05-11T05:38:15+00:00",
+    "nautical_twilight_end": "2026-05-11T21:58:42+00:00",
+    "astronomical_twilight_begin": "2026-05-11T04:58:57+00:00",
+    "astronomical_twilight_end": "2026-05-11T22:37:59+00:00"
+   }
+  },
+  {
+   "lat": -15.2107,
+   "lng": 34.5198,
+   "date": "2028-08-16",
+   "results": {
+    "sunrise": "2028-08-16T03:57:29+00:00",
+    "sunset": "2028-08-16T15:34:46+00:00",
+    "solar_noon": "2028-08-16T09:46:07+00:00",
+    "day_length": 41837,
+    "civil_twilight_begin": "2028-08-16T03:35:33+00:00",
+    "civil_twilight_end": "2028-08-16T15:56:42+00:00",
+    "nautical_twilight_begin": "2028-08-16T03:10:09+00:00",
+    "nautical_twilight_end": "2028-08-16T16:22:06+00:00",
+    "astronomical_twilight_begin": "2028-08-16T02:44:53+00:00",
+    "astronomical_twilight_end": "2028-08-16T16:47:22+00:00"
+   }
+  },
+  {
+   "lat": 3.8431,
+   "lng": 169.5882,
+   "date": "2026-01-24",
+   "results": {
+    "sunrise": "2026-01-23T18:55:21+00:00",
+    "sunset": "2026-01-24T06:51:51+00:00",
+    "solar_noon": "2026-01-24T00:53:36+00:00",
+    "day_length": 42990,
+    "civil_twilight_begin": "2026-01-23T18:33:31+00:00",
+    "civil_twilight_end": "2026-01-24T07:13:41+00:00",
+    "nautical_twilight_begin": "2026-01-23T18:08:05+00:00",
+    "nautical_twilight_end": "2026-01-24T07:39:06+00:00",
+    "astronomical_twilight_begin": "2026-01-23T17:42:40+00:00",
+    "astronomical_twilight_end": "2026-01-24T08:04:32+00:00"
+   }
+  },
+  {
+   "lat": 23.7974,
+   "lng": -138.7614,
+   "date": "2029-01-04",
+   "results": {
+    "sunrise": "2029-01-04T15:58:30+00:00",
+    "sunset": "2029-01-05T02:42:03+00:00",
+    "solar_noon": "2029-01-04T21:20:17+00:00",
+    "day_length": 38613,
+    "civil_twilight_begin": "2029-01-04T15:34:01+00:00",
+    "civil_twilight_end": "2029-01-05T03:06:32+00:00",
+    "nautical_twilight_begin": "2029-01-04T15:05:57+00:00",
+    "nautical_twilight_end": "2029-01-05T03:34:36+00:00",
+    "astronomical_twilight_begin": "2029-01-04T14:38:18+00:00",
+    "astronomical_twilight_end": "2029-01-05T04:02:16+00:00"
+   }
+  },
+  {
+   "lat": 33.1159,
+   "lng": 96.6955,
+   "date": "2027-11-28",
+   "results": {
+    "sunrise": "2027-11-28T00:15:17+00:00",
+    "sunset": "2027-11-28T10:26:41+00:00",
+    "solar_noon": "2027-11-28T05:20:59+00:00",
+    "day_length": 36684,
+    "civil_twilight_begin": "2027-11-27T23:48:31+00:00",
+    "civil_twilight_end": "2027-11-28T10:53:26+00:00",
+    "nautical_twilight_begin": "2027-11-27T23:18:06+00:00",
+    "nautical_twilight_end": "2027-11-28T11:23:51+00:00",
+    "astronomical_twilight_begin": "2027-11-27T22:48:18+00:00",
+    "astronomical_twilight_end": "2027-11-28T11:53:39+00:00"
+   }
+  },
+  {
+   "lat": -51.2751,
+   "lng": -23.4845,
+   "date": "2028-07-18",
+   "results": {
+    "sunrise": "2028-07-18T09:27:13+00:00",
+    "sunset": "2028-07-18T17:53:17+00:00",
+    "solar_noon": "2028-07-18T13:40:15+00:00",
+    "day_length": 30364,
+    "civil_twilight_begin": "2028-07-18T08:49:13+00:00",
+    "civil_twilight_end": "2028-07-18T18:31:17+00:00",
+    "nautical_twilight_begin": "2028-07-18T08:07:43+00:00",
+    "nautical_twilight_end": "2028-07-18T19:12:47+00:00",
+    "astronomical_twilight_begin": "2028-07-18T07:28:01+00:00",
+    "astronomical_twilight_end": "2028-07-18T19:52:30+00:00"
+   }
+  },
+  {
+   "lat": -65.5716,
+   "lng": 79.9531,
+   "date": "2027-06-24",
+   "results": {
+    "sunrise": "2027-06-24T05:07:00+00:00",
+    "sunset": "2027-06-24T08:18:07+00:00",
+    "solar_noon": "2027-06-24T06:42:34+00:00",
+    "day_length": 11467,
+    "civil_twilight_begin": "2027-06-24T03:33:14+00:00",
+    "civil_twilight_end": "2027-06-24T09:51:53+00:00",
+    "nautical_twilight_begin": "2027-06-24T02:18:13+00:00",
+    "nautical_twilight_end": "2027-06-24T11:06:54+00:00",
+    "astronomical_twilight_begin": "2027-06-24T01:14:31+00:00",
+    "astronomical_twilight_end": "2027-06-24T12:10:37+00:00"
+   }
+  },
+  {
+   "lat": 62.2892,
+   "lng": 94.3064,
+   "date": "2028-11-05",
+   "results": {
+    "sunrise": "2028-11-05T01:28:12+00:00",
+    "sunset": "2028-11-05T09:24:31+00:00",
+    "solar_noon": "2028-11-05T05:26:22+00:00",
+    "day_length": 28579,
+    "civil_twilight_begin": "2028-11-05T00:37:46+00:00",
+    "civil_twilight_end": "2028-11-05T10:14:58+00:00",
+    "nautical_twilight_begin": "2028-11-04T23:43:40+00:00",
+    "nautical_twilight_end": "2028-11-05T11:09:03+00:00",
+    "astronomical_twilight_begin": "2028-11-04T22:51:43+00:00",
+    "astronomical_twilight_end": "2028-11-05T12:01:00+00:00"
+   }
+  },
+  {
+   "lat": 54.4669,
+   "lng": 133.3867,
+   "date": "2027-09-04",
+   "results": {
+    "sunrise": "2027-09-03T20:18:24+00:00",
+    "sunset": "2027-09-04T09:52:57+00:00",
+    "solar_noon": "2027-09-04T03:05:41+00:00",
+    "day_length": 48873,
+    "civil_twilight_begin": "2027-09-03T19:41:09+00:00",
+    "civil_twilight_end": "2027-09-04T10:30:12+00:00",
+    "nautical_twilight_begin": "2027-09-03T18:55:00+00:00",
+    "nautical_twilight_end": "2027-09-04T11:16:22+00:00",
+    "astronomical_twilight_begin": "2027-09-03T18:03:02+00:00",
+    "astronomical_twilight_end": "2027-09-04T12:08:19+00:00"
+   }
+  },
+  {
+   "lat": 45.1004,
+   "lng": 2.7586,
+   "date": "2027-02-12",
+   "results": {
+    "sunrise": "2027-02-12T06:54:33+00:00",
+    "sunset": "2027-02-12T17:11:44+00:00",
+    "solar_noon": "2027-02-12T12:03:09+00:00",
+    "day_length": 37031,
+    "civil_twilight_begin": "2027-02-12T06:24:12+00:00",
+    "civil_twilight_end": "2027-02-12T17:42:05+00:00",
+    "nautical_twilight_begin": "2027-02-12T05:49:37+00:00",
+    "nautical_twilight_end": "2027-02-12T18:16:40+00:00",
+    "astronomical_twilight_begin": "2027-02-12T05:15:30+00:00",
+    "astronomical_twilight_end": "2027-02-12T18:50:48+00:00"
+   }
+  },
+  {
+   "lat": -45.8252,
+   "lng": 94.5039,
+   "date": "2028-12-22",
+   "results": {
+    "sunrise": "2028-12-21T21:48:41+00:00",
+    "sunset": "2028-12-22T13:32:38+00:00",
+    "solar_noon": "2028-12-22T05:40:40+00:00",
+    "day_length": 56637,
+    "civil_twilight_begin": "2028-12-21T21:10:26+00:00",
+    "civil_twilight_end": "2028-12-22T14:10:53+00:00",
+    "nautical_twilight_begin": "2028-12-21T20:18:48+00:00",
+    "nautical_twilight_end": "2028-12-22T15:02:32+00:00",
+    "astronomical_twilight_begin": "2028-12-21T19:07:18+00:00",
+    "astronomical_twilight_end": "2028-12-22T16:14:01+00:00"
+   }
+  },
+  {
+   "lat": 55.2411,
+   "lng": 35.6201,
+   "date": "2028-09-27",
+   "results": {
+    "sunrise": "2028-09-27T03:33:25+00:00",
+    "sunset": "2028-09-27T15:23:17+00:00",
+    "solar_noon": "2028-09-27T09:28:21+00:00",
+    "day_length": 42592,
+    "civil_twilight_begin": "2028-09-27T02:57:14+00:00",
+    "civil_twilight_end": "2028-09-27T15:59:28+00:00",
+    "nautical_twilight_begin": "2028-09-27T02:14:29+00:00",
+    "nautical_twilight_end": "2028-09-27T16:42:13+00:00",
+    "astronomical_twilight_begin": "2028-09-27T01:29:53+00:00",
+    "astronomical_twilight_end": "2028-09-27T17:26:49+00:00"
+   }
+  },
+  {
+   "lat": -63.4291,
+   "lng": 154.4755,
+   "date": "2027-09-22",
+   "results": {
+    "sunrise": "2027-09-21T19:31:06+00:00",
+    "sunset": "2027-09-22T07:38:58+00:00",
+    "solar_noon": "2027-09-22T01:35:02+00:00",
+    "day_length": 43672,
+    "civil_twilight_begin": "2027-09-21T18:44:44+00:00",
+    "civil_twilight_end": "2027-09-22T08:25:21+00:00",
+    "nautical_twilight_begin": "2027-09-21T17:48:21+00:00",
+    "nautical_twilight_end": "2027-09-22T09:21:43+00:00",
+    "astronomical_twilight_begin": "2027-09-21T16:45:15+00:00",
+    "astronomical_twilight_end": "2027-09-22T10:24:50+00:00"
+   }
+  },
+  {
+   "lat": -34.3923,
+   "lng": -93.2862,
+   "date": "2026-06-11",
+   "results": {
+    "sunrise": "2026-06-11T13:16:12+00:00",
+    "sunset": "2026-06-11T23:09:33+00:00",
+    "solar_noon": "2026-06-11T18:12:53+00:00",
+    "day_length": 35601,
+    "civil_twilight_begin": "2026-06-11T12:48:26+00:00",
+    "civil_twilight_end": "2026-06-11T23:37:19+00:00",
+    "nautical_twilight_begin": "2026-06-11T12:17:04+00:00",
+    "nautical_twilight_end": "2026-06-12T00:08:41+00:00",
+    "astronomical_twilight_begin": "2026-06-11T11:46:29+00:00",
+    "astronomical_twilight_end": "2026-06-12T00:39:17+00:00"
+   }
+  },
+  {
+   "lat": -54.6937,
+   "lng": -5.0434,
+   "date": "2026-05-22",
+   "results": {
+    "sunrise": "2026-05-22T08:16:38+00:00",
+    "sunset": "2026-05-22T16:17:05+00:00",
+    "solar_noon": "2026-05-22T12:16:51+00:00",
+    "day_length": 28827,
+    "civil_twilight_begin": "2026-05-22T07:34:45+00:00",
+    "civil_twilight_end": "2026-05-22T16:58:57+00:00",
+    "nautical_twilight_begin": "2026-05-22T06:49:37+00:00",
+    "nautical_twilight_end": "2026-05-22T17:44:05+00:00",
+    "astronomical_twilight_begin": "2026-05-22T06:06:43+00:00",
+    "astronomical_twilight_end": "2026-05-22T18:26:59+00:00"
+   }
+  },
+  {
+   "lat": 63.094,
+   "lng": 11.7742,
+   "date": "2026-09-15",
+   "results": {
+    "sunrise": "2026-09-15T04:37:28+00:00",
+    "sunset": "2026-09-15T17:38:45+00:00",
+    "solar_noon": "2026-09-15T11:08:07+00:00",
+    "day_length": 46877,
+    "civil_twilight_begin": "2026-09-15T03:50:36+00:00",
+    "civil_twilight_end": "2026-09-15T18:25:38+00:00",
+    "nautical_twilight_begin": "2026-09-15T02:51:44+00:00",
+    "nautical_twilight_end": "2026-09-15T19:24:29+00:00",
+    "astronomical_twilight_begin": "2026-09-15T01:41:30+00:00",
+    "astronomical_twilight_end": "2026-09-15T20:34:44+00:00"
+   }
+  },
+  {
+   "lat": -49.0523,
+   "lng": -8.8983,
+   "date": "2026-12-05",
+   "results": {
+    "sunrise": "2026-12-05T04:26:17+00:00",
+    "sunset": "2026-12-05T20:26:07+00:00",
+    "solar_noon": "2026-12-05T12:26:12+00:00",
+    "day_length": 57590,
+    "civil_twilight_begin": "2026-12-05T03:44:45+00:00",
+    "civil_twilight_end": "2026-12-05T21:07:38+00:00",
+    "nautical_twilight_begin": "2026-12-05T02:46:34+00:00",
+    "nautical_twilight_end": "2026-12-05T22:05:50+00:00",
+    "astronomical_twilight_begin": "2026-12-05T01:05:49+00:00",
+    "astronomical_twilight_end": "2026-12-05T23:46:35+00:00"
+   }
+  },
+  {
+   "lat": -31.0125,
+   "lng": 134.0759,
+   "date": "2028-05-16",
+   "results": {
+    "sunrise": "2028-05-15T21:44:09+00:00",
+    "sunset": "2028-05-16T08:16:01+00:00",
+    "solar_noon": "2028-05-16T03:00:05+00:00",
+    "day_length": 37912,
+    "civil_twilight_begin": "2028-05-15T21:18:29+00:00",
+    "civil_twilight_end": "2028-05-16T08:41:41+00:00",
+    "nautical_twilight_begin": "2028-05-15T20:49:11+00:00",
+    "nautical_twilight_end": "2028-05-16T09:10:58+00:00",
+    "astronomical_twilight_begin": "2028-05-15T20:20:22+00:00",
+    "astronomical_twilight_end": "2028-05-16T09:39:48+00:00"
+   }
+  },
+  {
+   "lat": 61.2959,
+   "lng": 154.4089,
+   "date": "2027-02-16",
+   "results": {
+    "sunrise": "2027-02-15T21:23:43+00:00",
+    "sunset": "2027-02-16T06:29:08+00:00",
+    "solar_noon": "2027-02-16T01:56:26+00:00",
+    "day_length": 32725,
+    "civil_twilight_begin": "2027-02-15T20:38:03+00:00",
+    "civil_twilight_end": "2027-02-16T07:14:48+00:00",
+    "nautical_twilight_begin": "2027-02-15T19:47:18+00:00",
+    "nautical_twilight_end": "2027-02-16T08:05:33+00:00",
+    "astronomical_twilight_begin": "2027-02-15T18:57:14+00:00",
+    "astronomical_twilight_end": "2027-02-16T08:55:37+00:00"
+   }
+  },
+  {
+   "lat": 28.1093,
+   "lng": -36.3628,
+   "date": "2028-02-04",
+   "results": {
+    "sunrise": "2028-02-04T09:11:02+00:00",
+    "sunset": "2028-02-04T20:07:33+00:00",
+    "solar_noon": "2028-02-04T14:39:17+00:00",
+    "day_length": 39391,
+    "civil_twilight_begin": "2028-02-04T08:46:41+00:00",
+    "civil_twilight_end": "2028-02-04T20:31:54+00:00",
+    "nautical_twilight_begin": "2028-02-04T08:18:40+00:00",
+    "nautical_twilight_end": "2028-02-04T20:59:55+00:00",
+    "astronomical_twilight_begin": "2028-02-04T07:50:59+00:00",
+    "astronomical_twilight_end": "2028-02-04T21:27:36+00:00"
+   }
+  },
+  {
+   "lat": -8.1708,
+   "lng": 6.3273,
+   "date": "2026-09-05",
+   "results": {
+    "sunrise": "2026-09-05T05:33:48+00:00",
+    "sunset": "2026-09-05T17:32:58+00:00",
+    "solar_noon": "2026-09-05T11:33:23+00:00",
+    "day_length": 43150,
+    "civil_twilight_begin": "2026-09-05T05:12:51+00:00",
+    "civil_twilight_end": "2026-09-05T17:53:55+00:00",
+    "nautical_twilight_begin": "2026-09-05T04:48:30+00:00",
+    "nautical_twilight_end": "2026-09-05T18:18:16+00:00",
+    "astronomical_twilight_begin": "2026-09-05T04:24:10+00:00",
+    "astronomical_twilight_end": "2026-09-05T18:42:36+00:00"
+   }
+  },
+  {
+   "lat": -33.2765,
+   "lng": -156.9507,
+   "date": "2026-02-13",
+   "results": {
+    "sunrise": "2026-02-13T16:02:32+00:00",
+    "sunset": "2026-02-14T05:21:21+00:00",
+    "solar_noon": "2026-02-13T22:41:57+00:00",
+    "day_length": 47929,
+    "civil_twilight_begin": "2026-02-13T15:36:37+00:00",
+    "civil_twilight_end": "2026-02-14T05:47:16+00:00",
+    "nautical_twilight_begin": "2026-02-13T15:05:36+00:00",
+    "nautical_twilight_end": "2026-02-14T06:18:18+00:00",
+    "astronomical_twilight_begin": "2026-02-13T14:33:18+00:00",
+    "astronomical_twilight_end": "2026-02-14T06:50:36+00:00"
+   }
+  },
+  {
+   "lat": 11.6568,
+   "lng": -97.1587,
+   "date": "2027-03-28",
+   "results": {
+    "sunrise": "2027-03-28T12:27:37+00:00",
+    "sunset": "2027-03-29T00:39:43+00:00",
+    "solar_noon": "2027-03-28T18:33:40+00:00",
+    "day_length": 43926,
+    "civil_twilight_begin": "2027-03-28T12:06:32+00:00",
+    "civil_twilight_end": "2027-03-29T01:00:48+00:00",
+    "nautical_twilight_begin": "2027-03-28T11:41:56+00:00",
+    "nautical_twilight_end": "2027-03-29T01:25:25+00:00",
+    "astronomical_twilight_begin": "2027-03-28T11:17:16+00:00",
+    "astronomical_twilight_end": "2027-03-29T01:50:04+00:00"
+   }
+  },
+  {
+   "lat": -65.0508,
+   "lng": 74.8227,
+   "date": "2026-05-01",
+   "results": {
+    "sunrise": "2026-05-01T03:09:37+00:00",
+    "sunset": "2026-05-01T10:46:02+00:00",
+    "solar_noon": "2026-05-01T06:57:50+00:00",
+    "day_length": 27385,
+    "civil_twilight_begin": "2026-05-01T02:13:20+00:00",
+    "civil_twilight_end": "2026-05-01T11:42:19+00:00",
+    "nautical_twilight_begin": "2026-05-01T01:13:49+00:00",
+    "nautical_twilight_end": "2026-05-01T12:41:51+00:00",
+    "astronomical_twilight_begin": "2026-05-01T00:16:41+00:00",
+    "astronomical_twilight_end": "2026-05-01T13:38:59+00:00"
+   }
+  },
+  {
+   "lat": -35.7797,
+   "lng": 145.9512,
+   "date": "2027-11-08",
+   "results": {
+    "sunrise": "2027-11-07T19:06:12+00:00",
+    "sunset": "2027-11-08T08:53:34+00:00",
+    "solar_noon": "2027-11-08T01:59:53+00:00",
+    "day_length": 49642,
+    "civil_twilight_begin": "2027-11-07T18:38:35+00:00",
+    "civil_twilight_end": "2027-11-08T09:21:11+00:00",
+    "nautical_twilight_begin": "2027-11-07T18:05:05+00:00",
+    "nautical_twilight_end": "2027-11-08T09:54:41+00:00",
+    "astronomical_twilight_begin": "2027-11-07T17:29:29+00:00",
+    "astronomical_twilight_end": "2027-11-08T10:30:17+00:00"
+   }
+  },
+  {
+   "lat": -56.6468,
+   "lng": -94.3183,
+   "date": "2028-09-21",
+   "results": {
+    "sunrise": "2028-09-21T12:05:36+00:00",
+    "sunset": "2028-09-22T00:14:31+00:00",
+    "solar_noon": "2028-09-21T18:10:03+00:00",
+    "day_length": 43735,
+    "civil_twilight_begin": "2028-09-21T11:27:58+00:00",
+    "civil_twilight_end": "2028-09-22T00:52:09+00:00",
+    "nautical_twilight_begin": "2028-09-21T10:43:02+00:00",
+    "nautical_twilight_end": "2028-09-22T01:37:05+00:00",
+    "astronomical_twilight_begin": "2028-09-21T09:55:20+00:00",
+    "astronomical_twilight_end": "2028-09-22T02:24:47+00:00"
+   }
+  },
+  {
+   "lat": -37.7207,
+   "lng": -132.3677,
+   "date": "2028-08-26",
+   "results": {
+    "sunrise": "2028-08-26T15:17:58+00:00",
+    "sunset": "2028-08-27T02:24:05+00:00",
+    "solar_noon": "2028-08-26T20:51:02+00:00",
+    "day_length": 39967,
+    "civil_twilight_begin": "2028-08-26T14:51:30+00:00",
+    "civil_twilight_end": "2028-08-27T02:50:33+00:00",
+    "nautical_twilight_begin": "2028-08-26T14:21:00+00:00",
+    "nautical_twilight_end": "2028-08-27T03:21:03+00:00",
+    "astronomical_twilight_begin": "2028-08-26T13:50:39+00:00",
+    "astronomical_twilight_end": "2028-08-27T03:51:25+00:00"
+   }
+  },
+  {
+   "lat": -33.9244,
+   "lng": -9.7297,
+   "date": "2028-04-13",
+   "results": {
+    "sunrise": "2028-04-13T07:00:34+00:00",
+    "sunset": "2028-04-13T18:18:02+00:00",
+    "solar_noon": "2028-04-13T12:39:18+00:00",
+    "day_length": 40648,
+    "civil_twilight_begin": "2028-04-13T06:35:26+00:00",
+    "civil_twilight_end": "2028-04-13T18:43:11+00:00",
+    "nautical_twilight_begin": "2028-04-13T06:06:23+00:00",
+    "nautical_twilight_end": "2028-04-13T19:12:14+00:00",
+    "astronomical_twilight_begin": "2028-04-13T05:37:26+00:00",
+    "astronomical_twilight_end": "2028-04-13T19:41:10+00:00"
+   }
+  },
+  {
+   "lat": -40.8659,
+   "lng": -145.1049,
+   "date": "2028-06-01",
+   "results": {
+    "sunrise": "2028-06-01T16:56:02+00:00",
+    "sunset": "2028-06-02T02:20:49+00:00",
+    "solar_noon": "2028-06-01T21:38:26+00:00",
+    "day_length": 33887,
+    "civil_twilight_begin": "2028-06-01T16:25:31+00:00",
+    "civil_twilight_end": "2028-06-02T02:51:20+00:00",
+    "nautical_twilight_begin": "2028-06-01T15:51:21+00:00",
+    "nautical_twilight_end": "2028-06-02T03:25:30+00:00",
+    "astronomical_twilight_begin": "2028-06-01T15:18:13+00:00",
+    "astronomical_twilight_end": "2028-06-02T03:58:38+00:00"
+   }
+  },
+  {
+   "lat": -19.2327,
+   "lng": -32.0032,
+   "date": "2026-04-21",
+   "results": {
+    "sunrise": "2026-04-21T08:20:01+00:00",
+    "sunset": "2026-04-21T19:53:23+00:00",
+    "solar_noon": "2026-04-21T14:06:42+00:00",
+    "day_length": 41602,
+    "civil_twilight_begin": "2026-04-21T07:57:44+00:00",
+    "civil_twilight_end": "2026-04-21T20:15:39+00:00",
+    "nautical_twilight_begin": "2026-04-21T07:31:57+00:00",
+    "nautical_twilight_end": "2026-04-21T20:41:26+00:00",
+    "astronomical_twilight_begin": "2026-04-21T07:06:18+00:00",
+    "astronomical_twilight_end": "2026-04-21T21:07:05+00:00"
+   }
+  },
+  {
+   "lat": 69.6492,
+   "lng": 18.9553,
+   "date": "2026-12-01",
+   "results": {
+    "sunrise": "1970-01-01T00:00:00+00:00",
+    "sunset": "1970-01-01T00:00:00+00:00",
+    "solar_noon": "2026-12-01T10:33:10+00:00",
+    "day_length": 0,
+    "civil_twilight_begin": "2026-12-01T07:49:46+00:00",
+    "civil_twilight_end": "2026-12-01T13:16:35+00:00",
+    "nautical_twilight_begin": "2026-12-01T06:16:36+00:00",
+    "nautical_twilight_end": "2026-12-01T14:49:44+00:00",
+    "astronomical_twilight_begin": "2026-12-01T05:01:25+00:00",
+    "astronomical_twilight_end": "2026-12-01T16:04:55+00:00"
+   }
+  },
+  {
+   "lat": 69.6492,
+   "lng": 18.9553,
+   "date": "2027-05-20",
+   "results": {
+    "sunrise": "1970-01-01T00:00:01+00:00",
+    "sunset": "1970-01-01T00:00:01+00:00",
+    "solar_noon": "2027-05-20T10:40:42+00:00",
+    "day_length": 0,
+    "civil_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "civil_twilight_end": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_end": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_end": "1970-01-01T00:00:01+00:00"
+   }
+  },
+  {
+   "lat": 78.2232,
+   "lng": 15.6267,
+   "date": "2027-02-20",
+   "results": {
+    "sunrise": "2027-02-20T09:04:17+00:00",
+    "sunset": "2027-02-20T13:18:07+00:00",
+    "solar_noon": "2027-02-20T11:11:12+00:00",
+    "day_length": 15230,
+    "civil_twilight_begin": "2027-02-20T06:46:20+00:00",
+    "civil_twilight_end": "2027-02-20T15:36:05+00:00",
+    "nautical_twilight_begin": "2027-02-20T04:45:20+00:00",
+    "nautical_twilight_end": "2027-02-20T17:37:04+00:00",
+    "astronomical_twilight_begin": "2027-02-20T02:38:47+00:00",
+    "astronomical_twilight_end": "2027-02-20T19:43:37+00:00"
+   }
+  },
+  {
+   "lat": 78.2232,
+   "lng": 15.6267,
+   "date": "2026-12-21",
+   "results": {
+    "sunrise": "1970-01-01T00:00:00+00:00",
+    "sunset": "1970-01-01T00:00:00+00:00",
+    "solar_noon": "2026-12-21T10:55:32+00:00",
+    "day_length": 0,
+    "civil_twilight_begin": "1970-01-01T00:00:00+00:00",
+    "civil_twilight_end": "1970-01-01T00:00:00+00:00",
+    "nautical_twilight_begin": "2026-12-21T09:58:10+00:00",
+    "nautical_twilight_end": "2026-12-21T11:52:54+00:00",
+    "astronomical_twilight_begin": "2026-12-21T06:37:08+00:00",
+    "astronomical_twilight_end": "2026-12-21T15:13:56+00:00"
+   }
+  },
+  {
+   "lat": -77.85,
+   "lng": 166.67,
+   "date": "2027-06-21",
+   "results": {
+    "sunrise": "1970-01-01T00:00:00+00:00",
+    "sunset": "1970-01-01T00:00:00+00:00",
+    "solar_noon": "2027-06-21T00:54:59+00:00",
+    "day_length": 0,
+    "civil_twilight_begin": "1970-01-01T00:00:00+00:00",
+    "civil_twilight_end": "1970-01-01T00:00:00+00:00",
+    "nautical_twilight_begin": "2027-06-20T23:33:00+00:00",
+    "nautical_twilight_end": "2027-06-21T02:16:59+00:00",
+    "astronomical_twilight_begin": "2027-06-20T20:32:36+00:00",
+    "astronomical_twilight_end": "2027-06-21T05:17:23+00:00"
+   }
+  },
+  {
+   "lat": -77.85,
+   "lng": 166.67,
+   "date": "2026-12-21",
+   "results": {
+    "sunrise": "1970-01-01T00:00:01+00:00",
+    "sunset": "1970-01-01T00:00:01+00:00",
+    "solar_noon": "2026-12-21T00:51:09+00:00",
+    "day_length": 0,
+    "civil_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "civil_twilight_end": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_end": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_end": "1970-01-01T00:00:01+00:00"
+   }
+  },
+  {
+   "lat": 64.1466,
+   "lng": -21.9426,
+   "date": "2027-06-01",
+   "results": {
+    "sunrise": "2027-06-01T03:22:16+00:00",
+    "sunset": "2027-06-01T23:28:56+00:00",
+    "solar_noon": "2027-06-01T13:25:36+00:00",
+    "day_length": 72400,
+    "civil_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "civil_twilight_end": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_end": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_end": "1970-01-01T00:00:01+00:00"
+   }
+  },
+  {
+   "lat": 60.17,
+   "lng": 24.94,
+   "date": "2027-06-21",
+   "results": {
+    "sunrise": "2027-06-21T00:53:53+00:00",
+    "sunset": "2027-06-21T19:50:06+00:00",
+    "solar_noon": "2027-06-21T10:22:00+00:00",
+    "day_length": 68173,
+    "civil_twilight_begin": "2027-06-20T23:01:44+00:00",
+    "civil_twilight_end": "2027-06-21T21:42:16+00:00",
+    "nautical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_end": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_end": "1970-01-01T00:00:01+00:00"
+   }
+  },
+  {
+   "lat": 51.5074,
+   "lng": -0.1278,
+   "date": "2027-06-10",
+   "results": {
+    "sunrise": "2027-06-10T03:43:45+00:00",
+    "sunset": "2027-06-10T20:16:08+00:00",
+    "solar_noon": "2027-06-10T11:59:56+00:00",
+    "day_length": 59543,
+    "civil_twilight_begin": "2027-06-10T02:56:51+00:00",
+    "civil_twilight_end": "2027-06-10T21:03:02+00:00",
+    "nautical_twilight_begin": "2027-06-10T01:44:51+00:00",
+    "nautical_twilight_end": "2027-06-10T22:15:02+00:00",
+    "astronomical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_end": "1970-01-01T00:00:01+00:00"
+   }
+  },
+  {
+   "lat": 85.0,
+   "lng": 0.0,
+   "date": "2027-03-25",
+   "results": {
+    "sunrise": "2027-03-25T03:56:15+00:00",
+    "sunset": "2027-03-25T20:15:48+00:00",
+    "solar_noon": "2027-03-25T12:06:01+00:00",
+    "day_length": 58773,
+    "civil_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "civil_twilight_end": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "nautical_twilight_end": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_begin": "1970-01-01T00:00:01+00:00",
+    "astronomical_twilight_end": "1970-01-01T00:00:01+00:00"
+   }
+  }
+ ]
+}

@@ -1,84 +1,201 @@
-// Package sun computes sunrise and sunset times from latitude, longitude
-// and date, with no network access.
+// Package sun computes sunrise, sunset, solar noon, day length and the
+// civil, nautical and astronomical twilights for a date, latitude and
+// longitude, with no network access.
 //
 // It implements Paul Schlyter's sunriset.c algorithm, the one behind PHP's
-// date_sun_info and api.sunrise-sunset.org: sunrise and sunset are the
-// moments the sun's upper limb is 35 arc minutes below the horizon (the
-// standard refraction), with the sun's position taken once at local mean
-// noon. Results match api.sunrise-sunset.org to the second.
+// date_sun_info and api.sunrise-sunset.org, and reproduces that API's
+// results to the second:
+//
+//   - sunrise and sunset: the sun's upper limb 35 arc minutes below the
+//     horizon (standard refraction);
+//   - civil, nautical and astronomical twilight: the sun's center 6, 12
+//     and 18 degrees below the horizon;
+//   - solar noon: the sun's transit of the meridian;
+//
+// with the sun's position taken once at local mean noon and every time
+// truncated to whole seconds. Times.MarshalJSON writes the API's
+// "results" object, including its 1970-01-01 placeholders for events that
+// don't happen.
 package sun
 
 import (
+	"encoding/json"
 	"errors"
 	"math"
 	"time"
 )
 
-var (
-	// ErrPolarNight means the sun stays below the horizon all day.
-	ErrPolarNight = errors.New("sun: the sun does not rise on this date")
-	// ErrMidnightSun means the sun stays above the horizon all day.
-	ErrMidnightSun = errors.New("sun: the sun does not set on this date")
-	// ErrCoordinates means latitude or longitude is out of range or NaN.
-	ErrCoordinates = errors.New("sun: latitude must be within [-90, 90] and longitude within [-180, 180]")
-)
+// ErrCoordinates means latitude or longitude is out of range or NaN.
+var ErrCoordinates = errors.New("sun: latitude must be within [-90, 90] and longitude within [-180, 180]")
 
-// altitude of the sun's upper limb at sunrise and sunset, in degrees:
-// 35 arc minutes of atmospheric refraction below the horizon.
-const altitude = -35.0 / 60
+// Altitudes of the events, in degrees. Sunrise and sunset measure the
+// sun's upper limb; the twilights measure its center.
+const (
+	altitudeSunrise      = -35.0 / 60
+	altitudeCivil        = -6.0
+	altitudeNautical     = -12.0
+	altitudeAstronomical = -18.0
+)
 
 // epoch is Schlyter's day zero, 2000 Jan 0.0 UT (1999-12-31T00:00Z).
 var epoch = time.Date(1999, 12, 31, 0, 0, 0, 0, time.UTC)
 
-// Times holds the sunrise and sunset of one day.
-type Times struct {
-	Sunrise time.Time
-	Sunset  time.Time
+// Crossing says whether the sun crosses an altitude on a given day.
+type Crossing int
+
+const (
+	// Crosses means the sun rises above and sets below the altitude;
+	// Span.Begin and Span.End are set.
+	Crosses Crossing = iota
+	// AlwaysAbove means the sun stays above the altitude all day (for
+	// sunrise and sunset: the midnight sun).
+	AlwaysAbove
+	// AlwaysBelow means the sun stays below the altitude all day (for
+	// sunrise and sunset: the polar night).
+	AlwaysBelow
+)
+
+func (c Crossing) String() string {
+	switch c {
+	case Crosses:
+		return "crosses"
+	case AlwaysAbove:
+		return "always above"
+	case AlwaysBelow:
+		return "always below"
+	}
+	return "unknown"
 }
 
-// On returns sunrise and sunset for the calendar date of day, as read in
+// Span is the part of the day the sun is above one altitude: Begin is when
+// it rises through it and End when it sets through it. Both are zero
+// unless Crossing is Crosses.
+type Span struct {
+	Begin, End time.Time
+	Crossing   Crossing
+}
+
+// Times is one day's sun events, in the location of the day passed to On.
+type Times struct {
+	// Sun is sunrise (Begin) to sunset (End).
+	Sun Span
+	// CivilTwilight, NauticalTwilight and AstronomicalTwilight run from
+	// morning twilight's start (Begin) to evening twilight's end (End).
+	CivilTwilight        Span
+	NauticalTwilight     Span
+	AstronomicalTwilight Span
+	// SolarNoon is when the sun crosses the meridian (highest in the sky).
+	SolarNoon time.Time
+	// DayLength is sunset minus sunrise; zero unless Sun.Crossing is
+	// Crosses (the API reports 0 for the midnight sun too).
+	DayLength time.Duration
+}
+
+// Sunrise is t.Sun.Begin: zero during a polar night or midnight sun.
+func (t Times) Sunrise() time.Time { return t.Sun.Begin }
+
+// Sunset is t.Sun.End: zero during a polar night or midnight sun.
+func (t Times) Sunset() time.Time { return t.Sun.End }
+
+// On returns the sun's events for the calendar date of day, as read in
 // day's location, at the given latitude and longitude in decimal degrees
 // (north and east positive). The returned times are in day's location and
 // whole seconds.
 //
 // The day is the solar day whose noon falls on that calendar date, so in
-// a time zone far from its meridian a sunrise or sunset can land on the
-// neighboring date. It returns ErrPolarNight or ErrMidnightSun when the
-// sun doesn't cross the horizon, and ErrCoordinates for invalid
-// coordinates.
+// a time zone far from its meridian an event can land on the neighboring
+// date. The only error is ErrCoordinates; a sun that doesn't cross an
+// altitude is reported by that span's Crossing.
 func On(day time.Time, latitude, longitude float64) (Times, error) {
 	if math.IsNaN(latitude) || math.IsNaN(longitude) ||
 		latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180 {
 		return Times{}, ErrCoordinates
 	}
+	loc := day.Location()
 	base := utcBase(day, longitude)
 
 	// Days since the epoch at local mean noon.
 	d := base.Sub(epoch).Hours()/24 + 0.5 - longitude/360
-
 	sidtime := revolution(gmst0(d) + 180 + longitude)
 	ra, decl, r := sunRADec(d)
 	south := 12 - rev180(sidtime-ra)/15 // UT hours of the sun's transit
-	alt := altitude - 0.2666/r          // upper limb: subtract the apparent radius
 
-	cost := (sind(alt) - sind(latitude)*sind(decl)) / (cosd(latitude) * cosd(decl))
-	switch {
-	case cost >= 1:
-		return Times{}, ErrPolarNight
-	case cost <= -1:
-		return Times{}, ErrMidnightSun
+	span := func(alt float64) Span {
+		cost := (sind(alt) - sind(latitude)*sind(decl)) / (cosd(latitude) * cosd(decl))
+		switch {
+		case cost >= 1:
+			return Span{Crossing: AlwaysBelow}
+		case cost <= -1:
+			return Span{Crossing: AlwaysAbove}
+		}
+		half := acosd(cost) / 15 // hours from transit to rise or set
+		return Span{Begin: at(base, south-half).In(loc), End: at(base, south+half).In(loc)}
 	}
-	half := acosd(cost) / 15 // hours from transit to rise or set
 
-	loc := day.Location()
-	return Times{
-		Sunrise: at(base, south-half).In(loc),
-		Sunset:  at(base, south+half).In(loc),
-	}, nil
+	t := Times{
+		Sun:                  span(altitudeSunrise - 0.2666/r), // upper limb: subtract the apparent radius
+		CivilTwilight:        span(altitudeCivil),
+		NauticalTwilight:     span(altitudeNautical),
+		AstronomicalTwilight: span(altitudeAstronomical),
+		SolarNoon:            at(base, south).In(loc),
+	}
+	if t.Sun.Crossing == Crosses {
+		t.DayLength = t.Sun.End.Sub(t.Sun.Begin)
+	}
+	return t, nil
 }
 
-// at is hours after base, truncated to whole seconds as sunriset.c's
-// callers do.
+// MarshalJSON writes t as api.sunrise-sunset.org's "results" object
+// (formatted=0): RFC 3339 times in UTC, day_length in seconds, and for a
+// span the sun doesn't cross, 1970-01-01T00:00:00+00:00 when the sun stays
+// below it and 1970-01-01T00:00:01+00:00 when it stays above.
+func (t Times) MarshalJSON() ([]byte, error) {
+	type results struct {
+		Sunrise                   string `json:"sunrise"`
+		Sunset                    string `json:"sunset"`
+		SolarNoon                 string `json:"solar_noon"`
+		DayLength                 int64  `json:"day_length"`
+		CivilTwilightBegin        string `json:"civil_twilight_begin"`
+		CivilTwilightEnd          string `json:"civil_twilight_end"`
+		NauticalTwilightBegin     string `json:"nautical_twilight_begin"`
+		NauticalTwilightEnd       string `json:"nautical_twilight_end"`
+		AstronomicalTwilightBegin string `json:"astronomical_twilight_begin"`
+		AstronomicalTwilightEnd   string `json:"astronomical_twilight_end"`
+	}
+	sunrise, sunset := apiTimes(t.Sun)
+	civilBegin, civilEnd := apiTimes(t.CivilTwilight)
+	nauticalBegin, nauticalEnd := apiTimes(t.NauticalTwilight)
+	astroBegin, astroEnd := apiTimes(t.AstronomicalTwilight)
+	return json.Marshal(results{
+		Sunrise:                   sunrise,
+		Sunset:                    sunset,
+		SolarNoon:                 apiTime(t.SolarNoon),
+		DayLength:                 int64(t.DayLength / time.Second),
+		CivilTwilightBegin:        civilBegin,
+		CivilTwilightEnd:          civilEnd,
+		NauticalTwilightBegin:     nauticalBegin,
+		NauticalTwilightEnd:       nauticalEnd,
+		AstronomicalTwilightBegin: astroBegin,
+		AstronomicalTwilightEnd:   astroEnd,
+	})
+}
+
+// apiTimes is a span's begin and end as the API writes them.
+func apiTimes(s Span) (begin, end string) {
+	switch s.Crossing {
+	case AlwaysBelow:
+		v := apiTime(time.Unix(0, 0))
+		return v, v
+	case AlwaysAbove:
+		v := apiTime(time.Unix(1, 0))
+		return v, v
+	}
+	return apiTime(s.Begin), apiTime(s.End)
+}
+
+func apiTime(t time.Time) string { return t.UTC().Format("2006-01-02T15:04:05-07:00") }
+
+// at is hours after base, truncated to whole seconds as the API does.
 func at(base time.Time, hours float64) time.Time {
 	return base.Add(time.Duration(math.Floor(hours*3600)) * time.Second)
 }

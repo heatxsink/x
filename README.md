@@ -341,19 +341,21 @@ Enhanced path manipulation utilities using the `xdg` module for platform-appropr
 ### `pushover/` - Push Notifications
 Pushover notification service integration for sending push notifications to mobile devices.
 
-### `sun/` - Sunrise and Sunset
-Sunrise and sunset for any date, latitude and longitude, computed locally with Paul Schlyter's `sunriset.c` algorithm, the one behind PHP's `date_sun_info` and api.sunrise-sunset.org. No network access and no dependencies.
+### `sun/` - Sunrise, Sunset and Twilight
+Everything api.sunrise-sunset.org returns (sunrise, sunset, solar noon, day length, and civil, nautical and astronomical twilight) for any date, latitude and longitude, computed locally with Paul Schlyter's `sunriset.c` algorithm, the one behind that API and PHP's `date_sun_info`. No network access and no dependencies.
 
 **Features:**
-- `On(day, lat, lng)` returns the sunrise and sunset for `day`'s calendar date, in `day`'s location (DST handled by the zone)
-- `ErrPolarNight` / `ErrMidnightSun` when the sun doesn't cross the horizon; `ErrCoordinates` for out-of-range input
-- Identical to api.sunrise-sunset.org to the second (tested on 112 places and dates); about 0.2 µs per call, no allocations
+- `On(day, lat, lng)` returns `Times` for `day`'s calendar date, in `day`'s location (DST handled by the zone)
+- Each span (`Sun`, `CivilTwilight`, `NauticalTwilight`, `AstronomicalTwilight`) has `Begin`, `End` and a `Crossing`: `Crosses`, `AlwaysAbove` (midnight sun) or `AlwaysBelow` (polar night)
+- `json.Marshal(times)` writes the API's `results` object byte for byte, 1970-01-01 placeholders included
+- Identical to api.sunrise-sunset.org on every field of 124 responses (cities, random places, polar cases); about 0.5 µs per call, no allocations
 
 **Example:**
 ```go
 la, _ := time.LoadLocation("America/Los_Angeles")
 t, err := sun.On(time.Date(2026, 12, 21, 0, 0, 0, 0, la), 37.7793, -122.4193)
-// t.Sunrise 07:21 PST, t.Sunset 16:54 PST
+// t.Sunrise() 07:21:27 PST, t.Sunset() 16:54:21 PST, t.SolarNoon 12:07:54 PST
+// t.CivilTwilight.Begin 06:52:09 PST, t.DayLength 9h32m54s
 ```
 
 ## Removals

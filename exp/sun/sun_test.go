@@ -1,77 +1,77 @@
 package sun
 
 import (
+	"encoding/json"
 	"errors"
 	"math"
+	"os"
+	"reflect"
 	"testing"
 	"time"
 )
 
-// Reference times from api.sunrise-sunset.org (formatted=0), fetched
-// 2026-12-16: solstices, equinoxes and the 2027 US DST change dates, in
-// both hemispheres, on the equator, near the date line and in the Arctic.
-var references = []struct {
-	place, zone     string
-	lat, lng        float64
-	date            string // calendar date in zone
-	sunrise, sunset string // RFC 3339
-}{
-	{"San Francisco", "America/Los_Angeles", 37.7793, -122.4193, "2026-12-21", "2026-12-21T15:21:27+00:00", "2026-12-22T00:54:21+00:00"},
-	{"San Francisco", "America/Los_Angeles", 37.7793, -122.4193, "2027-03-20", "2027-03-20T14:12:48+00:00", "2027-03-21T02:21:23+00:00"},
-	{"San Francisco", "America/Los_Angeles", 37.7793, -122.4193, "2027-06-21", "2027-06-21T12:48:01+00:00", "2027-06-22T03:35:01+00:00"},
-	{"San Francisco", "America/Los_Angeles", 37.7793, -122.4193, "2027-09-22", "2027-09-22T13:57:34+00:00", "2027-09-23T02:07:08+00:00"},
-	{"San Francisco", "America/Los_Angeles", 37.7793, -122.4193, "2027-03-14", "2027-03-14T14:21:52+00:00", "2027-03-15T02:15:46+00:00"},
-	{"San Francisco", "America/Los_Angeles", 37.7793, -122.4193, "2027-11-07", "2027-11-07T14:41:27+00:00", "2027-11-08T01:05:15+00:00"},
-	{"London", "Europe/London", 51.5074, -0.1278, "2026-12-21", "2026-12-21T08:03:37+00:00", "2026-12-21T15:53:31+00:00"},
-	{"London", "Europe/London", 51.5074, -0.1278, "2027-03-20", "2027-03-20T06:03:15+00:00", "2027-03-20T18:12:48+00:00"},
-	{"London", "Europe/London", 51.5074, -0.1278, "2027-06-21", "2027-06-21T03:43:01+00:00", "2027-06-21T20:21:33+00:00"},
-	{"London", "Europe/London", 51.5074, -0.1278, "2027-09-22", "2027-09-22T05:46:23+00:00", "2027-09-22T18:00:13+00:00"},
-	{"London", "Europe/London", 51.5074, -0.1278, "2027-03-14", "2027-03-14T06:16:54+00:00", "2027-03-14T18:02:36+00:00"},
-	{"London", "Europe/London", 51.5074, -0.1278, "2027-11-07", "2027-11-07T07:04:18+00:00", "2027-11-07T16:24:02+00:00"},
-	{"Tokyo", "Asia/Tokyo", 35.6762, 139.6503, "2026-12-21", "2026-12-20T21:46:59+00:00", "2026-12-21T07:31:33+00:00"},
-	{"Tokyo", "Asia/Tokyo", 35.6762, 139.6503, "2027-03-20", "2027-03-19T20:45:41+00:00", "2027-03-20T08:52:23+00:00"},
-	{"Tokyo", "Asia/Tokyo", 35.6762, 139.6503, "2027-06-21", "2027-06-20T19:25:46+00:00", "2027-06-21T10:00:24+00:00"},
-	{"Tokyo", "Asia/Tokyo", 35.6762, 139.6503, "2027-09-22", "2027-09-21T20:28:53+00:00", "2027-09-22T08:39:46+00:00"},
-	{"Tokyo", "Asia/Tokyo", 35.6762, 139.6503, "2027-03-14", "2027-03-13T20:54:12+00:00", "2027-03-14T08:47:17+00:00"},
-	{"Tokyo", "Asia/Tokyo", 35.6762, 139.6503, "2027-11-07", "2027-11-06T21:08:39+00:00", "2027-11-07T07:41:25+00:00"},
-	{"Sydney", "Australia/Sydney", -33.8688, 151.2093, "2026-12-21", "2026-12-20T18:40:40+00:00", "2026-12-21T09:05:22+00:00"},
-	{"Sydney", "Australia/Sydney", -33.8688, 151.2093, "2027-03-20", "2027-03-19T19:57:53+00:00", "2027-03-20T08:07:43+00:00"},
-	{"Sydney", "Australia/Sydney", -33.8688, 151.2093, "2027-06-21", "2027-06-20T20:59:52+00:00", "2027-06-21T06:53:49+00:00"},
-	{"Sydney", "Australia/Sydney", -33.8688, 151.2093, "2027-09-22", "2027-09-21T19:45:14+00:00", "2027-09-22T07:50:58+00:00"},
-	{"Sydney", "Australia/Sydney", -33.8688, 151.2093, "2027-03-14", "2027-03-13T19:53:13+00:00", "2027-03-14T08:15:49+00:00"},
-	{"Sydney", "Australia/Sydney", -33.8688, 151.2093, "2027-11-07", "2027-11-06T18:49:33+00:00", "2027-11-07T08:28:02+00:00"},
-	{"Quito", "America/Guayaquil", -0.1807, -78.4678, "2026-12-21", "2026-12-21T11:08:00+00:00", "2026-12-21T23:16:04+00:00"},
-	{"Quito", "America/Guayaquil", -0.1807, -78.4678, "2027-03-20", "2027-03-20T11:17:55+00:00", "2027-03-20T23:24:44+00:00"},
-	{"Quito", "America/Guayaquil", -0.1807, -78.4678, "2027-06-21", "2027-06-21T11:12:19+00:00", "2027-06-21T23:19:04+00:00"},
-	{"Quito", "America/Guayaquil", -0.1807, -78.4678, "2027-09-22", "2027-09-22T11:03:11+00:00", "2027-09-22T23:09:59+00:00"},
-	{"Quito", "America/Guayaquil", -0.1807, -78.4678, "2027-03-14", "2027-03-14T11:19:36+00:00", "2027-03-14T23:26:29+00:00"},
-	{"Quito", "America/Guayaquil", -0.1807, -78.4678, "2027-11-07", "2027-11-07T10:53:46+00:00", "2027-11-07T23:01:18+00:00"},
-	{"Reykjavik", "Atlantic/Reykjavik", 64.1466, -21.9426, "2026-12-21", "2026-12-21T11:21:55+00:00", "2026-12-21T15:29:48+00:00"},
-	{"Reykjavik", "Atlantic/Reykjavik", 64.1466, -21.9426, "2027-03-20", "2027-03-20T07:28:24+00:00", "2027-03-20T19:42:08+00:00"},
-	{"Reykjavik", "Atlantic/Reykjavik", 64.1466, -21.9426, "2027-06-21", "2027-06-21T02:54:54+00:00", "2027-06-22T00:04:12+00:00"},
-	{"Reykjavik", "Atlantic/Reykjavik", 64.1466, -21.9426, "2027-09-22", "2027-09-22T07:10:33+00:00", "2027-09-22T19:30:32+00:00"},
-	{"Reykjavik", "Atlantic/Reykjavik", 64.1466, -21.9426, "2027-03-14", "2027-03-14T07:49:42+00:00", "2027-03-14T19:24:16+00:00"},
-	{"Reykjavik", "Atlantic/Reykjavik", 64.1466, -21.9426, "2027-11-07", "2027-11-07T09:29:56+00:00", "2027-11-07T16:52:56+00:00"},
-	{"Auckland", "Pacific/Auckland", -36.8485, 174.7633, "2026-12-21", "2026-12-20T16:58:00+00:00", "2026-12-21T07:39:31+00:00"},
-	{"Auckland", "Pacific/Auckland", -36.8485, 174.7633, "2027-03-20", "2027-03-19T18:23:22+00:00", "2027-03-20T06:33:51+00:00"},
-	{"Auckland", "Pacific/Auckland", -36.8485, 174.7633, "2027-06-21", "2027-06-20T19:33:35+00:00", "2027-06-21T05:11:38+00:00"},
-	{"Auckland", "Pacific/Auckland", -36.8485, 174.7633, "2027-09-22", "2027-09-21T18:11:06+00:00", "2027-09-22T06:16:43+00:00"},
-	{"Auckland", "Pacific/Auckland", -36.8485, 174.7633, "2027-03-14", "2027-03-13T18:17:57+00:00", "2027-03-14T06:42:41+00:00"},
-	{"Auckland", "Pacific/Auckland", -36.8485, 174.7633, "2027-11-07", "2027-11-06T17:09:54+00:00", "2027-11-07T06:59:15+00:00"},
-	{"Honolulu", "Pacific/Honolulu", 21.3069, -157.8583, "2026-12-21", "2026-12-21T17:04:36+00:00", "2026-12-22T03:54:49+00:00"},
-	{"Honolulu", "Pacific/Honolulu", 21.3069, -157.8583, "2027-03-20", "2027-03-20T16:35:07+00:00", "2027-03-21T04:42:32+00:00"},
-	{"Honolulu", "Pacific/Honolulu", 21.3069, -157.8583, "2027-06-21", "2027-06-21T15:50:21+00:00", "2027-06-22T05:16:15+00:00"},
-	{"Honolulu", "Pacific/Honolulu", 21.3069, -157.8583, "2027-09-22", "2027-09-22T16:20:14+00:00", "2027-09-23T04:27:54+00:00"},
-	{"Honolulu", "Pacific/Honolulu", 21.3069, -157.8583, "2027-03-14", "2027-03-14T16:40:32+00:00", "2027-03-15T04:40:34+00:00"},
-	{"Honolulu", "Pacific/Honolulu", 21.3069, -157.8583, "2027-11-07", "2027-11-07T16:37:40+00:00", "2027-11-08T03:52:33+00:00"},
-	{"Tromso", "Europe/Oslo", 69.6492, 18.9553, "2027-03-20", "2027-03-20T04:43:38+00:00", "2027-03-20T16:59:48+00:00"},
-	{"Tromso", "Europe/Oslo", 69.6492, 18.9553, "2027-09-22", "2027-09-22T04:23:52+00:00", "2027-09-22T16:50:07+00:00"},
-	{"Tromso", "Europe/Oslo", 69.6492, 18.9553, "2027-03-14", "2027-03-14T05:10:57+00:00", "2027-03-14T16:35:55+00:00"},
-	{"Tromso", "Europe/Oslo", 69.6492, 18.9553, "2027-11-07", "2027-11-07T07:39:36+00:00", "2027-11-07T13:16:04+00:00"},
+// apiCase is one api.sunrise-sunset.org response from testdata/api.json:
+// solstices, equinoxes and the 2027 US DST dates for nine cities, 60
+// random places and dates, and polar and high-latitude twilight cases.
+type apiCase struct {
+	Lat     float64         `json:"lat"`
+	Lng     float64         `json:"lng"`
+	Date    string          `json:"date"` // the UTC date the API was asked for
+	Results json.RawMessage `json:"results"`
 }
 
-// The algorithm is the API's, so every reference matches to the second.
-const tolerance = 0
+func loadAPICases(t *testing.T) []apiCase {
+	t.Helper()
+	b, err := os.ReadFile("testdata/api.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var f struct {
+		Cases []apiCase `json:"cases"`
+	}
+	if err := json.Unmarshal(b, &f); err != nil {
+		t.Fatal(err)
+	}
+	if len(f.Cases) < 100 {
+		t.Fatalf("only %d cases in testdata/api.json", len(f.Cases))
+	}
+	return f.Cases
+}
+
+// Every field of every response, to the second, including the API's
+// 1970-01-01 placeholders.
+func TestMatchesAPI(t *testing.T) {
+	for _, tc := range loadAPICases(t) {
+		d, err := time.Parse("2006-01-02", tc.Date)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := On(d, tc.Lat, tc.Lng)
+		if err != nil {
+			t.Errorf("On(%s, %v, %v): %v", tc.Date, tc.Lat, tc.Lng, err)
+			continue
+		}
+		b, err := json.Marshal(got)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var gotFields, wantFields map[string]any
+		if err := json.Unmarshal(b, &gotFields); err != nil {
+			t.Fatal(err)
+		}
+		if err := json.Unmarshal(tc.Results, &wantFields); err != nil {
+			t.Fatal(err)
+		}
+		for k, want := range wantFields {
+			if !reflect.DeepEqual(gotFields[k], want) {
+				t.Errorf("On(%s, %v, %v).%s = %v; want %v", tc.Date, tc.Lat, tc.Lng, k, gotFields[k], want)
+			}
+		}
+		if len(gotFields) != len(wantFields) {
+			t.Errorf("fields = %d; want %d", len(gotFields), len(wantFields))
+		}
+	}
+}
 
 func mustZone(t *testing.T, name string) *time.Location {
 	t.Helper()
@@ -82,108 +82,159 @@ func mustZone(t *testing.T, name string) *time.Location {
 	return loc
 }
 
-func TestOnMatchesReference(t *testing.T) {
-	for _, tc := range references {
-		t.Run(tc.place+"/"+tc.date, func(t *testing.T) {
-			loc := mustZone(t, tc.zone)
-			d, err := time.ParseInLocation("2006-01-02", tc.date, loc)
-			if err != nil {
-				t.Fatal(err)
+// The day is a local calendar date and results come back in its location.
+func TestOnLocalDate(t *testing.T) {
+	for _, tc := range []struct {
+		zone            string
+		lat, lng        float64
+		date            string
+		sunrise, sunset string // from the API, RFC 3339
+	}{
+		{"America/Los_Angeles", 37.7793, -122.4193, "2026-12-21", "2026-12-21T15:21:27Z", "2026-12-22T00:54:21Z"},
+		{"Asia/Tokyo", 35.6762, 139.6503, "2026-12-21", "2026-12-20T21:46:59Z", "2026-12-21T07:31:33Z"},
+		{"Pacific/Auckland", -36.8485, 174.7633, "2026-12-21", "2026-12-20T16:58:00Z", "2026-12-21T07:39:31Z"},
+		{"Pacific/Honolulu", 21.3069, -157.8583, "2026-12-21", "2026-12-21T17:04:36Z", "2026-12-22T03:54:49Z"},
+	} {
+		loc := mustZone(t, tc.zone)
+		d, err := time.ParseInLocation("2006-01-02", tc.date, loc)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := On(d, tc.lat, tc.lng)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, ev := range []struct {
+			got  time.Time
+			want string
+		}{{got.Sunrise(), tc.sunrise}, {got.Sunset(), tc.sunset}} {
+			want, _ := time.Parse(time.RFC3339, ev.want)
+			if !ev.got.Equal(want) {
+				t.Errorf("%s: %s; want %s", tc.zone, ev.got, want.In(loc))
 			}
-			got, err := On(d, tc.lat, tc.lng)
-			if err != nil {
-				t.Fatalf("On: %v", err)
+			if ev.got.Location() != loc {
+				t.Errorf("%s: location %s", tc.zone, ev.got.Location())
 			}
-			for _, ev := range []struct {
-				name string
-				got  time.Time
-				want string
-			}{{"sunrise", got.Sunrise, tc.sunrise}, {"sunset", got.Sunset, tc.sunset}} {
-				want, err := time.Parse(time.RFC3339, ev.want)
-				if err != nil {
-					t.Fatal(err)
-				}
-				if diff := ev.got.Sub(want); diff > tolerance || diff < -tolerance {
-					t.Errorf("%s = %s; want %s (off by %s)", ev.name, ev.got.Format(time.RFC3339), want.In(loc).Format(time.RFC3339), diff)
-				}
-				if ev.got.Location() != loc {
-					t.Errorf("%s location = %s; want %s", ev.name, ev.got.Location(), loc)
-				}
-				// Same local date as the reference (Reykjavik's June sunset is
-				// after midnight, on the next date).
-				if g, w := ev.got.Format("2006-01-02"), want.In(loc).Format("2006-01-02"); g != w {
-					t.Errorf("%s on %s; want %s", ev.name, g, w)
-				}
+			if ev.got.Format("2006-01-02") != tc.date {
+				t.Errorf("%s: %s not on %s", tc.zone, ev.got, tc.date)
 			}
-		})
+		}
+		if got.SolarNoon.Location() != loc {
+			t.Errorf("%s: solar noon location %s", tc.zone, got.SolarNoon.Location())
+		}
 	}
 }
 
-func TestOnPolar(t *testing.T) {
+func TestSpansAndDayLength(t *testing.T) {
+	la := mustZone(t, "America/Los_Angeles")
+	got, err := On(time.Date(2027, 6, 21, 0, 0, 0, 0, la), 37.7793, -122.4193)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Each wider twilight starts earlier and ends later; noon is between.
+	spans := []Span{got.AstronomicalTwilight, got.NauticalTwilight, got.CivilTwilight, got.Sun}
+	for i, s := range spans {
+		if s.Crossing != Crosses {
+			t.Fatalf("span %d crossing = %s", i, s.Crossing)
+		}
+		if !s.Begin.Before(got.SolarNoon) || !got.SolarNoon.Before(s.End) {
+			t.Errorf("span %d %s..%s doesn't contain noon %s", i, s.Begin, s.End, got.SolarNoon)
+		}
+		if i > 0 && (!spans[i-1].Begin.Before(s.Begin) || !s.End.Before(spans[i-1].End)) {
+			t.Errorf("span %d not inside span %d", i, i-1)
+		}
+	}
+	if got.DayLength != got.Sunset().Sub(got.Sunrise()) || got.DayLength < 14*time.Hour {
+		t.Errorf("day length = %s", got.DayLength)
+	}
+}
+
+func TestPolar(t *testing.T) {
 	oslo := mustZone(t, "Europe/Oslo")
 	const lat, lng = 69.6492, 18.9553 // Tromso
-	if _, err := On(time.Date(2026, 12, 21, 0, 0, 0, 0, oslo), lat, lng); !errors.Is(err, ErrPolarNight) {
-		t.Errorf("winter solstice err = %v; want ErrPolarNight", err)
+
+	night, err := On(time.Date(2026, 12, 21, 0, 0, 0, 0, oslo), lat, lng)
+	if err != nil {
+		t.Fatal(err)
 	}
-	if _, err := On(time.Date(2027, 6, 21, 0, 0, 0, 0, oslo), lat, lng); !errors.Is(err, ErrMidnightSun) {
-		t.Errorf("summer solstice err = %v; want ErrMidnightSun", err)
+	if night.Sun.Crossing != AlwaysBelow || !night.Sunrise().IsZero() || night.DayLength != 0 {
+		t.Errorf("polar night sun = %+v, day length %s", night.Sun, night.DayLength)
 	}
-	// Southern hemisphere is the mirror image.
-	if _, err := On(time.Date(2027, 6, 21, 0, 0, 0, 0, time.UTC), -77.85, 166.67); !errors.Is(err, ErrPolarNight) {
-		t.Errorf("McMurdo June err = %v; want ErrPolarNight", err)
+	if night.CivilTwilight.Crossing != Crosses {
+		t.Errorf("polar night civil twilight = %s; want crosses", night.CivilTwilight.Crossing)
+	}
+
+	summer, err := On(time.Date(2027, 6, 21, 0, 0, 0, 0, oslo), lat, lng)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, s := range map[string]Span{"sun": summer.Sun, "civil": summer.CivilTwilight, "astronomical": summer.AstronomicalTwilight} {
+		if s.Crossing != AlwaysAbove || !s.Begin.IsZero() || !s.End.IsZero() {
+			t.Errorf("midnight sun %s = %+v", name, s)
+		}
+	}
+	if summer.DayLength != 0 { // as the API reports it
+		t.Errorf("midnight sun day length = %s; want 0", summer.DayLength)
+	}
+	if summer.SolarNoon.IsZero() {
+		t.Error("solar noon is zero")
 	}
 }
 
-func TestOnCoordinates(t *testing.T) {
+func TestCrossingString(t *testing.T) {
+	for c, want := range map[Crossing]string{Crosses: "crosses", AlwaysAbove: "always above", AlwaysBelow: "always below", Crossing(9): "unknown"} {
+		if c.String() != want {
+			t.Errorf("%d.String() = %q; want %q", int(c), c.String(), want)
+		}
+	}
+}
+
+func TestCoordinates(t *testing.T) {
 	day := time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC)
 	for _, c := range [][2]float64{{91, 0}, {-91, 0}, {0, 181}, {0, -181}, {math.NaN(), 0}, {0, math.NaN()}} {
 		if _, err := On(day, c[0], c[1]); !errors.Is(err, ErrCoordinates) {
 			t.Errorf("On(%v, %v) err = %v; want ErrCoordinates", c[0], c[1], err)
 		}
 	}
-	for _, c := range [][2]float64{{0, 180}, {0, -180}, {37.7793, -122.4193}} {
+	for _, c := range [][2]float64{{0, 180}, {0, -180}, {90, 0}, {-90, 0}} {
 		if _, err := On(day, c[0], c[1]); err != nil {
 			t.Errorf("On(%v, %v) err = %v; want nil", c[0], c[1], err)
 		}
 	}
 }
 
-// The time of day and zone of the argument only select the calendar date.
-func TestOnIgnoresTimeOfDay(t *testing.T) {
+// The time of day only selects the calendar date.
+func TestIgnoresTimeOfDay(t *testing.T) {
 	la := mustZone(t, "America/Los_Angeles")
-	const lat, lng = 37.7793, -122.4193
-	a, err := On(time.Date(2027, 3, 14, 0, 0, 0, 0, la), lat, lng)
+	a, err := On(time.Date(2027, 3, 14, 0, 0, 0, 0, la), 37.7793, -122.4193)
 	if err != nil {
 		t.Fatal(err)
 	}
-	b, err := On(time.Date(2027, 3, 14, 23, 59, 59, 0, la), lat, lng)
+	b, err := On(time.Date(2027, 3, 14, 23, 59, 59, 0, la), 37.7793, -122.4193)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !a.Sunrise.Equal(b.Sunrise) || !a.Sunset.Equal(b.Sunset) {
-		t.Errorf("midnight %v vs late %v", a, b)
+	if !reflect.DeepEqual(a, b) {
+		t.Errorf("midnight %+v vs late %+v", a, b)
 	}
 	// DST starts that morning: sunset is reported in PDT.
-	if name, _ := a.Sunset.Zone(); name != "PDT" {
+	if name, _ := a.Sunset().Zone(); name != "PDT" {
 		t.Errorf("sunset zone = %s; want PDT", name)
 	}
 }
 
 // A zone far from its meridian still gets the solar day whose noon is on
-// the requested local date (Kiribati's Line Islands are UTC+14 at about
-// 157 W).
-func TestOnZoneFarFromMeridian(t *testing.T) {
+// the requested local date (Kiribati's Line Islands: UTC+14 at 157 W).
+func TestZoneFarFromMeridian(t *testing.T) {
 	kiri := mustZone(t, "Pacific/Kiritimati")
-	day := time.Date(2027, 3, 20, 0, 0, 0, 0, kiri)
-	got, err := On(day, 1.87, -157.43)
+	got, err := On(time.Date(2027, 3, 20, 0, 0, 0, 0, kiri), 1.87, -157.43)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got.Sunrise.Format("2006-01-02") != "2027-03-20" || got.Sunset.Format("2006-01-02") != "2027-03-20" {
-		t.Errorf("got %s / %s; want both on 2027-03-20", got.Sunrise, got.Sunset)
-	}
-	if !got.Sunrise.Before(got.Sunset) {
-		t.Errorf("sunrise %s not before sunset %s", got.Sunrise, got.Sunset)
+	for _, ts := range []time.Time{got.Sunrise(), got.SolarNoon, got.Sunset()} {
+		if ts.Format("2006-01-02") != "2027-03-20" {
+			t.Errorf("%s not on 2027-03-20", ts)
+		}
 	}
 }
 
@@ -192,101 +243,6 @@ func BenchmarkOn(b *testing.B) {
 	for b.Loop() {
 		if _, err := On(day, 37.7793, -122.4193); err != nil {
 			b.Fatal(err)
-		}
-	}
-}
-
-// Random places and dates (|latitude| <= 66) checked against
-// api.sunrise-sunset.org on 2026-12-16. The API's date is the UTC date.
-var randomReferences = []struct {
-	lat, lng        float64
-	date            string
-	sunrise, sunset string
-}{
-	{18.4043, -170.9961, "2027-07-18", "2027-07-18T16:57:11+00:00", "2027-07-19T06:03:22+00:00"},
-	{-33.6743, -129.7663, "2026-07-29", "2026-07-29T15:32:56+00:00", "2026-07-30T01:58:10+00:00"},
-	{23.3243, 141.1846, "2026-06-28", "2026-06-27T19:51:38+00:00", "2026-06-28T09:25:20+00:00"},
-	{11.945, -168.5582, "2026-07-11", "2026-07-11T16:56:29+00:00", "2026-07-12T05:43:12+00:00"},
-	{-37.1398, 1.9279, "2026-02-24", "2026-02-24T05:32:25+00:00", "2026-02-24T18:38:29+00:00"},
-	{8.0843, 77.7671, "2028-05-09", "2028-05-09T00:31:30+00:00", "2028-05-09T12:59:15+00:00"},
-	{-36.9018, 32.1356, "2026-01-14", "2026-01-14T02:47:42+00:00", "2026-01-14T17:13:14+00:00"},
-	{34.1626, -122.5226, "2028-05-15", "2028-05-15T13:07:31+00:00", "2028-05-16T03:05:25+00:00"},
-	{-21.0869, -124.0274, "2027-11-21", "2027-11-21T13:25:47+00:00", "2027-11-22T02:38:11+00:00"},
-	{-52.5082, -43.2262, "2028-01-06", "2028-01-06T06:40:33+00:00", "2028-01-06T23:16:36+00:00"},
-	{45.8693, 37.3414, "2026-03-30", "2026-03-30T03:14:19+00:00", "2026-03-30T15:55:54+00:00"},
-	{30.3246, 13.0421, "2028-02-15", "2028-02-15T05:48:17+00:00", "2028-02-15T16:55:35+00:00"},
-	{-55.5984, -74.4558, "2028-01-11", "2028-01-11T08:34:33+00:00", "2028-01-12T01:36:41+00:00"},
-	{10.2105, 73.6459, "2026-04-04", "2026-04-04T01:00:50+00:00", "2026-04-04T13:16:04+00:00"},
-	{21.2868, 98.3046, "2026-06-13", "2026-06-12T22:44:20+00:00", "2026-06-13T12:09:18+00:00"},
-	{46.9019, 131.9341, "2028-02-18", "2028-02-17T22:12:42+00:00", "2028-02-18T08:39:42+00:00"},
-	{-29.3075, 48.8464, "2028-01-18", "2028-01-18T02:01:47+00:00", "2028-01-18T15:47:50+00:00"},
-	{-44.5297, -52.1025, "2027-07-01", "2027-07-01T11:05:49+00:00", "2027-07-01T19:58:46+00:00"},
-	{26.6403, 66.0772, "2026-05-27", "2026-05-27T00:43:32+00:00", "2026-05-27T14:22:09+00:00"},
-	{14.4053, -118.3901, "2027-05-17", "2027-05-17T13:25:28+00:00", "2027-05-18T02:14:28+00:00"},
-	{-44.4309, -43.396, "2027-03-26", "2027-03-26T09:03:25+00:00", "2027-03-26T20:55:07+00:00"},
-	{24.3691, 123.4267, "2026-04-25", "2026-04-24T21:16:07+00:00", "2026-04-25T10:12:31+00:00"},
-	{-35.7657, -168.4439, "2027-10-09", "2027-10-09T16:38:01+00:00", "2027-10-10T05:23:55+00:00"},
-	{-13.0462, -156.1721, "2027-10-07", "2027-10-07T16:03:39+00:00", "2027-10-08T04:21:15+00:00"},
-	{-37.9333, -0.2767, "2028-07-28", "2028-07-28T07:04:26+00:00", "2028-07-28T17:10:49+00:00"},
-	{-47.141, -129.7331, "2027-06-23", "2027-06-23T16:26:25+00:00", "2027-06-24T00:56:00+00:00"},
-	{32.6058, -25.7638, "2028-03-28", "2028-03-28T07:35:20+00:00", "2028-03-28T20:00:31+00:00"},
-	{-18.2165, 179.0373, "2026-10-11", "2026-10-11T17:37:54+00:00", "2026-10-12T06:03:30+00:00"},
-	{1.2575, -147.2726, "2026-04-07", "2026-04-07T15:47:02+00:00", "2026-04-08T03:55:09+00:00"},
-	{47.6656, -124.9771, "2026-11-24", "2026-11-24T15:38:37+00:00", "2026-11-25T00:34:44+00:00"},
-	{38.5545, -28.0224, "2026-05-11", "2026-05-11T06:43:47+00:00", "2026-05-11T20:53:09+00:00"},
-	{-15.2107, 34.5198, "2028-08-16", "2028-08-16T03:57:29+00:00", "2028-08-16T15:34:46+00:00"},
-	{3.8431, 169.5882, "2026-01-24", "2026-01-23T18:55:21+00:00", "2026-01-24T06:51:51+00:00"},
-	{23.7974, -138.7614, "2029-01-04", "2029-01-04T15:58:30+00:00", "2029-01-05T02:42:03+00:00"},
-	{33.1159, 96.6955, "2027-11-28", "2027-11-28T00:15:17+00:00", "2027-11-28T10:26:41+00:00"},
-	{-51.2751, -23.4845, "2028-07-18", "2028-07-18T09:27:13+00:00", "2028-07-18T17:53:17+00:00"},
-	{-65.5716, 79.9531, "2027-06-24", "2027-06-24T05:07:00+00:00", "2027-06-24T08:18:07+00:00"},
-	{62.2892, 94.3064, "2028-11-05", "2028-11-05T01:28:12+00:00", "2028-11-05T09:24:31+00:00"},
-	{54.4669, 133.3867, "2027-09-04", "2027-09-03T20:18:24+00:00", "2027-09-04T09:52:57+00:00"},
-	{45.1004, 2.7586, "2027-02-12", "2027-02-12T06:54:33+00:00", "2027-02-12T17:11:44+00:00"},
-	{-45.8252, 94.5039, "2028-12-22", "2028-12-21T21:48:41+00:00", "2028-12-22T13:32:38+00:00"},
-	{55.2411, 35.6201, "2028-09-27", "2028-09-27T03:33:25+00:00", "2028-09-27T15:23:17+00:00"},
-	{-63.4291, 154.4755, "2027-09-22", "2027-09-21T19:31:06+00:00", "2027-09-22T07:38:58+00:00"},
-	{-34.3923, -93.2862, "2026-06-11", "2026-06-11T13:16:12+00:00", "2026-06-11T23:09:33+00:00"},
-	{-54.6937, -5.0434, "2026-05-22", "2026-05-22T08:16:38+00:00", "2026-05-22T16:17:05+00:00"},
-	{63.094, 11.7742, "2026-09-15", "2026-09-15T04:37:28+00:00", "2026-09-15T17:38:45+00:00"},
-	{-49.0523, -8.8983, "2026-12-05", "2026-12-05T04:26:17+00:00", "2026-12-05T20:26:07+00:00"},
-	{-31.0125, 134.0759, "2028-05-16", "2028-05-15T21:44:09+00:00", "2028-05-16T08:16:01+00:00"},
-	{61.2959, 154.4089, "2027-02-16", "2027-02-15T21:23:43+00:00", "2027-02-16T06:29:08+00:00"},
-	{28.1093, -36.3628, "2028-02-04", "2028-02-04T09:11:02+00:00", "2028-02-04T20:07:33+00:00"},
-	{-8.1708, 6.3273, "2026-09-05", "2026-09-05T05:33:48+00:00", "2026-09-05T17:32:58+00:00"},
-	{-33.2765, -156.9507, "2026-02-13", "2026-02-13T16:02:32+00:00", "2026-02-14T05:21:21+00:00"},
-	{11.6568, -97.1587, "2027-03-28", "2027-03-28T12:27:37+00:00", "2027-03-29T00:39:43+00:00"},
-	{-65.0508, 74.8227, "2026-05-01", "2026-05-01T03:09:37+00:00", "2026-05-01T10:46:02+00:00"},
-	{-35.7797, 145.9512, "2027-11-08", "2027-11-07T19:06:12+00:00", "2027-11-08T08:53:34+00:00"},
-	{-56.6468, -94.3183, "2028-09-21", "2028-09-21T12:05:36+00:00", "2028-09-22T00:14:31+00:00"},
-	{-37.7207, -132.3677, "2028-08-26", "2028-08-26T15:17:58+00:00", "2028-08-27T02:24:05+00:00"},
-	{-33.9244, -9.7297, "2028-04-13", "2028-04-13T07:00:34+00:00", "2028-04-13T18:18:02+00:00"},
-	{-40.8659, -145.1049, "2028-06-01", "2028-06-01T16:56:02+00:00", "2028-06-02T02:20:49+00:00"},
-	{-19.2327, -32.0032, "2026-04-21", "2026-04-21T08:20:01+00:00", "2026-04-21T19:53:23+00:00"},
-}
-
-func TestOnMatchesRandomReferences(t *testing.T) {
-	for _, tc := range randomReferences {
-		d, err := time.Parse("2006-01-02", tc.date)
-		if err != nil {
-			t.Fatal(err)
-		}
-		got, err := On(d, tc.lat, tc.lng)
-		if err != nil {
-			t.Errorf("On(%s, %v, %v): %v", tc.date, tc.lat, tc.lng, err)
-			continue
-		}
-		for _, ev := range []struct {
-			got  time.Time
-			want string
-		}{{got.Sunrise, tc.sunrise}, {got.Sunset, tc.sunset}} {
-			want, err := time.Parse(time.RFC3339, ev.want)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !ev.got.Equal(want) {
-				t.Errorf("On(%s, %v, %v) = %s; want %s", tc.date, tc.lat, tc.lng, ev.got.Format(time.RFC3339), ev.want)
-			}
 		}
 	}
 }
