@@ -341,6 +341,23 @@ Enhanced path manipulation utilities using the `xdg` module for platform-appropr
 ### `pushover/` - Push Notifications
 Pushover notification service integration for sending push notifications to mobile devices.
 
+### `sun/` - Sunrise, Sunset and Twilight
+Sunrise, sunset, solar noon, day length, and civil, nautical and astronomical twilight for any date, latitude and longitude, computed locally with Paul Schlyter's public-domain sunrise/sunset algorithm. No network access and no dependencies.
+
+**Features:**
+- `On(day, lat, lng)` returns `Times` for `day`'s calendar date, in `day`'s location (DST handled by the zone)
+- Each span (`Sun`, `CivilTwilight`, `NauticalTwilight`, `AstronomicalTwilight`) has `Begin`, `End` and a `Crossing`: `Crosses`, `AlwaysAbove` (midnight sun) or `AlwaysBelow` (polar night)
+- `json.Marshal(times)` writes a flat object (`sunrise`, `sunset`, `solar_noon`, `day_length`, `*_twilight_begin`/`_end`); spans the sun doesn't cross are written as 1970-01-01 placeholders
+- Tested to the second on every field of 124 reference days (cities, random places, polar cases); about 0.23 µs per call, no allocations
+
+**Example:**
+```go
+la, _ := time.LoadLocation("America/Los_Angeles")
+t, err := sun.On(time.Date(2026, 12, 21, 0, 0, 0, 0, la), 37.7793, -122.4193)
+// t.Sunrise() 07:21:27 PST, t.Sunset() 16:54:21 PST, t.SolarNoon 12:07:54 PST
+// t.CivilTwilight.Begin 06:52:09 PST, t.DayLength 9h32m54s
+```
+
 ## Removals
 
 The `gcs` package was removed. It carried `Deprecated:` markers from v0.3.1
