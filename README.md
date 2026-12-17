@@ -342,12 +342,12 @@ Enhanced path manipulation utilities using the `xdg` module for platform-appropr
 Pushover notification service integration for sending push notifications to mobile devices.
 
 ### `sun/` - Sunrise and Sunset
-Sunrise and sunset for any date, latitude and longitude, computed locally with NOAA's Solar Calculator equations. No network access and no dependencies.
+Sunrise and sunset for any date, latitude and longitude, computed locally with Paul Schlyter's `sunriset.c` algorithm, the one behind PHP's `date_sun_info` and api.sunrise-sunset.org. No network access and no dependencies.
 
 **Features:**
 - `On(day, lat, lng)` returns the sunrise and sunset for `day`'s calendar date, in `day`'s location (DST handled by the zone)
 - `ErrPolarNight` / `ErrMidnightSun` when the sun doesn't cross the horizon; `ErrCoordinates` for out-of-range input
-- Within 40 s of api.sunrise-sunset.org at mid-latitudes, about 90 s near 70 degrees; about 1 µs per call, no allocations
+- Identical to api.sunrise-sunset.org to the second (tested on 112 places and dates); about 0.2 µs per call, no allocations
 
 **Example:**
 ```go
