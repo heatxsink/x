@@ -14,6 +14,9 @@
 // low-precision orbital model of the sun, and every time truncated to
 // whole seconds. Times.MarshalJSON writes the events as a flat JSON
 // object (see its documentation).
+//
+// The orbital model and the rise/set method are Paul Schlyter's
+// public-domain sunrise/sunset algorithm.
 package sun
 
 import (

@@ -342,7 +342,7 @@ Enhanced path manipulation utilities using the `xdg` module for platform-appropr
 Pushover notification service integration for sending push notifications to mobile devices.
 
 ### `sun/` - Sunrise, Sunset and Twilight
-Sunrise, sunset, solar noon, day length, and civil, nautical and astronomical twilight for any date, latitude and longitude, computed locally. No network access and no dependencies.
+Sunrise, sunset, solar noon, day length, and civil, nautical and astronomical twilight for any date, latitude and longitude, computed locally with Paul Schlyter's public-domain sunrise/sunset algorithm. No network access and no dependencies.
 
 **Features:**
 - `On(day, lat, lng)` returns `Times` for `day`'s calendar date, in `day`'s location (DST handled by the zone)
