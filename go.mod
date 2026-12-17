@@ -15,9 +15,9 @@ require (
 	github.com/rs/cors v1.11.1
 	github.com/tdewolff/minify/v2 v2.25.0
 	go.uber.org/zap v1.28.0
-	golang.org/x/crypto v0.59.0
+	golang.org/x/crypto v0.60.0
 	golang.org/x/image v0.48.0
-	golang.org/x/net v0.63.0
+	golang.org/x/net v0.64.0
 	golang.org/x/time v0.16.0
 	google.golang.org/api v0.317.0
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1
