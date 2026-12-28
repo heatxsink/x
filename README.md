@@ -108,12 +108,12 @@ HTTP client specifically designed for sending webhook payloads with retry logic,
 Zero-dependency application path resolver following platform conventions.
 
 **Features:**
-- XDG Base Directory spec compliance on Linux (`XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`, `XDG_CACHE_HOME`, etc.)
+- XDG Base Directory spec compliance on Linux (`XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`, `XDG_CACHE_HOME`, `XDG_RUNTIME_DIR`, etc.)
 - macOS `~/Library/` conventions (Preferences, Application Support, Caches, Logs)
 - Windows `%LOCALAPPDATA%` / `%PROGRAMDATA%` support
 - User, System, and CustomHome scope types
 - Vendor prefix support
-- Config, Data, State, Cache, and Log path resolution
+- Config, Data, State, Cache, Log, and Runtime path resolution
 - File lookup across priority-ordered directories
 
 **Example:**
@@ -356,6 +356,27 @@ la, _ := time.LoadLocation("America/Los_Angeles")
 t, err := sun.On(time.Date(2026, 12, 21, 0, 0, 0, 0, la), 37.7793, -122.4193)
 // t.Sunrise() 07:21:27 PST, t.Sunset() 16:54:21 PST, t.SolarNoon 12:07:54 PST
 // t.CivilTwilight.Begin 06:52:09 PST, t.DayLength 9h32m54s
+```
+
+### `unixsock/` - Single-Instance Unix Socket
+Unix socket listener for per-user daemons. Only the current user can reach the socket, and only one process can own it. macOS, Linux and the BSDs.
+
+**Features:**
+- Directory created `0700` and socket `0600`; refuses a directory other users can access
+- Exclusive lock held for the listener's lifetime and released by the kernel on a crash
+- Removes a stale socket, never a live one or a regular file
+- Sentinel errors (`ErrAlreadyRunning`, `ErrPathTooLong`, `ErrNotSocket`, `ErrDirAccessible`) wrapped in `*fs.PathError`
+
+**Example:**
+```go
+path, err := xdg.NewScope(xdg.User, "myapp").RuntimePath("daemon.sock")
+if err != nil {
+    return err
+}
+ln, err := unixsock.Listen(ctx, path)
+if errors.Is(err, unixsock.ErrAlreadyRunning) {
+    return errors.New("myapp is already running")
+}
 ```
 
 ## Removals
