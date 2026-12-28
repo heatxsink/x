@@ -1,6 +1,7 @@
 package xdg
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -225,6 +226,36 @@ func TestStatePathCustomHomeEmptyPath(t *testing.T) {
 	_, err := s.StatePath("state.db")
 	if err == nil {
 		t.Error("expected error for empty custom home")
+	}
+}
+
+func TestRuntimePath(t *testing.T) {
+	if runtime.GOOS == "darwin" || runtime.GOOS == "windows" {
+		t.Skip("no runtime directory on this platform")
+	}
+	tests := []struct {
+		name  string
+		scope *Scope
+		env   string
+		want  string
+		err   error
+	}{
+		{"user", NewScope(User, "app"), "/run/user/1000", "/run/user/1000/app/d.sock", nil},
+		{"vendor", NewVendorScope(User, "acme", "app"), "/run/user/1000", "/run/user/1000/acme/app/d.sock", nil},
+		{"unset", NewScope(User, "app"), "", "", ErrNoRuntimeDir},
+		{"relative", NewScope(User, "app"), "run/user/1000", "", ErrNoRuntimeDir},
+		{"system ignores env", NewScope(System, "app"), "/run/user/1000", "/run/app/d.sock", nil},
+		{"custom home", NewCustomHomeScope("/home/x", "", "app"), "/run/user/1000", "", ErrNoRuntimeDir},
+		{"invalid scope", NewScope(ScopeType(99), "app"), "/run/user/1000", "", ErrInvalidScope},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Setenv("XDG_RUNTIME_DIR", tt.env)
+			got, err := tt.scope.RuntimePath("d.sock")
+			if got != tt.want || !errors.Is(err, tt.err) {
+				t.Errorf("RuntimePath = %q, %v; want %q, %v", got, err, tt.want, tt.err)
+			}
+		})
 	}
 }
 

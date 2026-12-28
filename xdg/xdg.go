@@ -12,6 +12,9 @@ import (
 var (
 	ErrInvalidScope   = errors.New("xdg: invalid scope type")
 	ErrRetrievingPath = errors.New("xdg: could not retrieve path")
+	// ErrNoRuntimeDir means the scope has no runtime directory. For the
+	// User scope, XDG_RUNTIME_DIR is unset or not an absolute path.
+	ErrNoRuntimeDir = errors.New("xdg: no runtime directory")
 )
 
 // ScopeType determines whether paths resolve to user or system locations.
@@ -124,6 +127,23 @@ func (s *Scope) LogPath(filename string) (string, error) {
 // StatePath returns the full path for a state file.
 func (s *Scope) StatePath(filename string) (string, error) {
 	base, err := s.stateDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(base, s.appPath(), filename), nil
+}
+
+// RuntimePath returns the full path for a runtime file, such as a socket or
+// a lock. For the User scope that is under $XDG_RUNTIME_DIR, and for the
+// System scope under /run.
+//
+// There is deliberately no fallback. The specification promises that the
+// runtime directory is private to the user and cleared at logout, and a
+// shared directory such as /tmp is neither. When no such directory exists,
+// including on macOS, on Windows and for the CustomHome scope, RuntimePath
+// returns ErrNoRuntimeDir.
+func (s *Scope) RuntimePath(filename string) (string, error) {
+	base, err := s.runtimeDir()
 	if err != nil {
 		return "", err
 	}
@@ -253,6 +273,27 @@ func (s *Scope) stateDir() (string, error) {
 	default:
 		return s.xdgDir("XDG_STATE_HOME", ".local/state", "/var/lib")
 	}
+}
+
+func (s *Scope) runtimeDir() (string, error) {
+	switch s.Type {
+	case User, System, CustomHome:
+	default:
+		return "", ErrInvalidScope
+	}
+	if runtime.GOOS == "darwin" || runtime.GOOS == "windows" {
+		return "", ErrNoRuntimeDir
+	}
+	switch s.Type {
+	case User:
+		// The specification says to ignore relative values.
+		if dir := os.Getenv("XDG_RUNTIME_DIR"); filepath.IsAbs(dir) {
+			return dir, nil
+		}
+	case System:
+		return "/run", nil
+	}
+	return "", ErrNoRuntimeDir
 }
 
 // xdgDir returns a single directory based on XDG env var or defaults.
